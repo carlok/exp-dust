@@ -6,7 +6,11 @@ both dense in the plane:
 - its images under Möbius maps with rational coefficients, where **any two** points satisfy a polynomial equation;
 - the periodic points of exp, where **no finite number** of points satisfies one, if Schanuel's conjecture holds.
 
-![Two clouds of points that contain ϱ](docs/figures/two_dusts.png)
+![Two panels in the same window: on the left the Möbius images of ϱ, a cloud filling the frame; on the right the
+periodic points of exp, on hairs around the unit circle. ϱ is ringed in both.](docs/figures/two_dusts.png)
+
+<sub>Both panels use the same window and the same scale. Drawn by
+[docs/figures/two_dusts.py](docs/figures/two_dusts.py), standard library only.</sub>
 
 This repository proves that contrast in Lean 4, on top of
 [diaz-modulus-lean](https://github.com/carlok/diaz-modulus-lean). Three of the results answer open questions in

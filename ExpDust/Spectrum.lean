@@ -4,7 +4,8 @@ public import Diaz.ExpDynamicsMod
 
 /-! # The equation `exp z − log z = 2πi n` and points of period two of `exp`
 
-M. Bickford (arXiv:2606.01668, §14, Question 3) asks for existence and uniqueness of a solution `z_n` of
+The strip theorem is a result of Devaney and Krych (*Dynamics of exp(z)*, 1984, §4) after a change of strips; the
+proof here is direct. M. Bickford (arXiv:2606.01668, §14, Question 3) asks for existence and uniqueness of a solution `z_n` of
 `exp z − log z = 2πi n` (`log` principal) for every `n ≥ 1`.
 
 * `Spectrum.existsUnique_strip`: for `n ≥ 1` and every `m : ℤ` there is exactly one solution in the strip

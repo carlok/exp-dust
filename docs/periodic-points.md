@@ -6,11 +6,19 @@ three of them: the one on the equation exp(z) − log(z) = 2πin (section 1) wit
 Im(ϱ)/π and on the gap 1 − Re(ϱ)·π (sections 2 and 4) under Schanuel's conjecture (SC).
 
 Anthropic's Claude agents, through Claude Code, wrote the proofs, the Lean code and this page. Lean checks the
-proofs. Remarks marked "by hand" are not in Lean. No human referee has read this page, and the
-literature search behind it was short: where no source is named, we did not find one, which does not mean that
-there is none.
+proofs. Remarks marked "by hand" are not in Lean. No human referee has read this page.
+
+**What is already in print.** Theorem 1 is, after a change of strips, a result of Devaney and Krych (1984). Theorem 4
+is Lin's (1983). For fixed points, as opposed to cycles, Theorem 2 without π is stated by Pellarin
+([arXiv:1610.04048](https://arxiv.org/abs/1610.04048), p. 2). We did not find the statement for cycles, or Theorem 3,
+in the sources we read; that does not mean that they are new.
 
 ## 1. The equation exp(z) − log(z) = 2πin (no conjecture needed)
+
+*Source.* R. L. Devaney and M. Krych, *Dynamics of exp(z)*, Ergodic Theory Dynam. Systems 4 (1984), 35–52, §4: every
+repeating sequence of non-zero integers is the itinerary of exactly one periodic point of exp. They cut the plane at the
+even multiples of π; we cut at the odd ones. A solution with Im z in strip m has the sequence (m + 1, n + 1) in their
+notation if m ≥ 0, and (m, n) if m ≤ −1. The proof below is direct.
 
 Here log is the principal logarithm. This is the paper's question on the "full spectrum".
 

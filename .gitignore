@@ -1,3 +1,6 @@
 .lake/
 .*.out
 local-packages.json
+paper/*.aux
+paper/*.log
+paper/*.out

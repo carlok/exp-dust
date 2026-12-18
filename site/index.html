@@ -79,7 +79,8 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor
 "use strict";
 const $=id=>document.getElementById(id), PI=Math.PI, RE=0.3181315052047641, IM=1.3372357014306894;
 const cv=$("c"),g=cv.getContext("2d");
-let mode="M",level={M:6,E:8},view={x:1.2,y:0,s:90},home=null,picks=[],hover=-1,W=0,H=0,data={M:null,E:null};
+let mode="M",level={M:6,E:8},view={x:1.2,y:0,s:90},home=null,picks=[],hover=-1,W=0,H=0,data={M:null,E:null},fit=false;
+const fitView=()=>{view={x:0,y:.2,s:Math.min((H/2-14)/1.52,(W/2-14)/1.12)}};
 const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a};
 
 /* Möbius dust: one primitive integer matrix per point, height = largest coefficient */
@@ -198,7 +199,7 @@ function ui(){
 function setMode(m){mode=m;picks=[];hover=-1;$("tip").style.display="none";ui()}
 function nearest(px,py,max){const d=cur(),X=d.x,Y=d.y;let b=-1,bd=max*max;for(let i=0;i<X.length;i++){const u=sx(X[i])-px,v=sy(Y[i])-py,q=u*u+v*v;if(q<bd){bd=q;b=i}}return b}
 function pick(i){if(i<0)return;if(picks.length>=2)picks=[];if(picks[0]!==i)picks.push(i);panel();draw()}
-function zoom(f,px=W/2,py=H/2){const x=view.x+(px-W/2)/view.s,y=view.y-(py-H/2)/view.s,s=Math.min(2e5,Math.max(6,view.s*f));view={s,x:x-(px-W/2)/s,y:y+(py-H/2)/s};draw()}
+function zoom(f,px=W/2,py=H/2){fit=false;const x=view.x+(px-W/2)/view.s,y=view.y-(py-H/2)/view.s,s=Math.min(2e5,Math.max(6,view.s*f));view={s,x:x-(px-W/2)/s,y:y+(py-H/2)/s};draw()}
 const ptr=new Map();let moved=0,pinch=0;
 cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.offsetX,e.offsetY]);if(ptr.size===1){moved=0;hover=-1}pinch=0});
 cv.addEventListener("pointermove",e=>{const o=ptr.get(e.pointerId);
@@ -208,17 +209,17 @@ cv.addEventListener("pointermove",e=>{const o=ptr.get(e.pointerId);
     ro.innerHTML="<b>"+cplx(view.x+(e.offsetX-W/2)/view.s,view.y-(e.offsetY-H/2)/view.s)+"</b>";if(i<0)t.style.display="none";else{t.textContent=mode==="M"?describe(i):cplx(cur().x[i],cur().y[i]);t.style.display="block";t.style.left=Math.min(e.offsetX,W-210)+"px";t.style.top=Math.min(e.offsetY,H-50)+"px"}return}
   const dx=e.offsetX-o[0],dy=e.offsetY-o[1];ptr.set(e.pointerId,[e.offsetX,e.offsetY]);moved+=Math.abs(dx)+Math.abs(dy);
   if(ptr.size===2){const[a,b]=[...ptr.values()],q=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)zoom(q/pinch,(a[0]+b[0])/2,(a[1]+b[1])/2);pinch=q;moved=99}
-  else if(moved>6){view.x-=dx/view.s;view.y+=dy/view.s;$("tip").style.display="none";cv.style.cursor="grabbing";draw()}});
+  else if(moved>6){fit=false;view.x-=dx/view.s;view.y+=dy/view.s;$("tip").style.display="none";cv.style.cursor="grabbing";draw()}});
 const up=e=>{cv.style.cursor="crosshair";if(ptr.delete(e.pointerId)&&e.type==="pointerup"&&!ptr.size&&moved<=8)pick(nearest(e.offsetX,e.offsetY,140));pinch=0};
 cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);cv.addEventListener("pointerleave",()=>{$("tip").style.display="none";$("read").style.display="none";if(hover>=0){hover=-1;draw()}});
 cv.addEventListener("wheel",e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.0016),e.offsetX,e.offsetY)},{passive:false});
-cv.addEventListener("keydown",e=>{const k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(k){view.x+=k[0]*60/view.s;view.y+=k[1]*60/view.s;draw();e.preventDefault()}else if(e.key==="+"||e.key==="=")zoom(1.3);else if(e.key==="-")zoom(1/1.3)});
+cv.addEventListener("keydown",e=>{const k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(k){fit=false;view.x+=k[0]*60/view.s;view.y+=k[1]*60/view.s;draw();e.preventDefault()}else if(e.key==="+"||e.key==="=")zoom(1.3);else if(e.key==="-")zoom(1/1.3)});
 $("tM").onclick=()=>setMode("M");$("tE").onclick=()=>setMode("E");$("clear").onclick=()=>{picks=[];panel();draw()};
 $("lev").oninput=e=>{level[mode]=+e.target.value;data[mode]=null;picks=[];ui()};
 $("rand").onclick=()=>{const d=cur(),v=[];for(let i=0;i<d.x.length;i++){const a=sx(d.x[i]),b=sy(d.y[i]);if(a>40&&a<W-60&&b>40&&b<H-40)v.push(i)}if(v.length<2)return;picks=[v[Math.random()*v.length|0]];let j;do j=v[Math.random()*v.length|0];while(j===picks[0]);picks.push(j);panel();draw()};
-$("zi").onclick=()=>zoom(1.5);$("zo").onclick=()=>zoom(1/1.5);$("zr").onclick=()=>{view={...home};draw()};
-$("zc").onclick=()=>{view={x:0,y:.2,s:Math.min((H/2-14)/1.52,(W/2-14)/1.12)};draw()};
-new ResizeObserver(()=>{const r=$("stage").getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;if(!home){home={x:1.2,y:0,s:Math.max(38,Math.min(W/7,H/9))};view={...home}}draw()}).observe($("stage"));
+$("zi").onclick=()=>zoom(1.5);$("zo").onclick=()=>zoom(1/1.5);$("zr").onclick=()=>{fit=false;view={...home};draw()};
+$("zc").onclick=()=>{fit=true;fitView();draw()};
+new ResizeObserver(()=>{const r=$("stage").getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;if(!home){home={x:1.2,y:0,s:Math.max(38,Math.min(W/7,H/9))};view={...home}}else if(fit)fitView();draw()}).observe($("stage"));
 ui();
 </script>
 </body>

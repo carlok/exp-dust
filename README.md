@@ -16,6 +16,8 @@ Michael Bickford's [arXiv:2606.01668](https://arxiv.org/abs/2606.01668).
   equation between them, or see that there is none. Source: [site/index.html](site/index.html), one file, no
   dependencies.
 - **[docs/periodic-points.md](docs/periodic-points.md)** — the same theorems in prose, with the proofs.
+- **[paper/exp-dust.pdf](paper/exp-dust.pdf)** — three pages, statements only, with the sources and the Lean
+  names. LaTeX source and a Makefile next to it.
 - **[research/DUST.md](research/DUST.md)** — which maps give which dust. Open, with one guess already dead.
 
 ## Results

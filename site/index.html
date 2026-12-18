@@ -35,14 +35,24 @@ dd small{display:block;color:var(--soft);font-size:14px}
 .row{display:flex;flex-wrap:wrap;gap:8px}
 .row button{font:inherit;font-size:15px;padding:8px 12px;border:1.5px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);cursor:pointer}
 .row button.main{background:var(--ink);border-color:var(--ink);color:#fff}
-.row button:hover{border-color:var(--ink)}
-:focus-visible{outline:3px solid #f0a500;outline-offset:2px}
+.row button:hover{border-color:var(--ink);background:#f7f9fc}
+.row button.main:hover{background:#0b1430}
+.tabs button:not([aria-pressed=true]):hover{background:#eef2f8}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+canvas:focus-visible{outline-offset:-3px}
 footer{margin-top:auto;font-size:14px;color:var(--soft)}a{color:var(--now)}
 main{position:relative;min-width:0;min-height:0}
 canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
 .tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;font-size:14px;padding:4px 9px;border-radius:6px;transform:translate(12px,12px);white-space:nowrap;display:none}
 .zoom{position:absolute;right:14px;top:14px;display:flex;flex-direction:column;gap:6px}
-.zoom button{width:40px;height:40px;border-radius:8px;border:1.5px solid var(--line);background:#fff;font:600 20px/1 inherit;color:var(--ink);cursor:pointer}
+.zoom button{position:relative;width:40px;height:40px;border-radius:8px;border:1.5px solid var(--line);background:#fff;font:600 20px/1 inherit;color:var(--ink);cursor:pointer;transition:background .12s,border-color .12s}
+.zoom button:hover{border-color:currentColor;background:#f7f9fc}
+.zoom button:active{background:#eef2f8}
+.zoom button::after{content:attr(data-tip);position:absolute;right:calc(100% + 9px);top:50%;transform:translateY(-50%);background:var(--ink);color:#fff;font:500 13.5px/1.3 "Avenir Next","Segoe UI",sans-serif;padding:5px 9px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .12s}
+.zoom button:hover::after,.zoom button:focus-visible::after{opacity:1}
+@media(hover:none){.zoom button::after{display:none}}
+.readout{position:absolute;left:14px;bottom:14px;display:none;background:rgba(255,255,255,.93);border:1px solid var(--line);border-radius:7px;padding:5px 10px;font-size:13.5px;color:var(--soft);pointer-events:none}
+.readout b{color:var(--ink);font-weight:600;font-family:"STIX Two Math","Cambria Math",serif}
 @media(max-width:800px){body{grid-template-columns:1fr;grid-template-rows:52vh auto;height:auto}main{order:-1;height:52vh}aside{border-right:0;border-top:1px solid var(--line);padding:20px 18px}h1{font-size:28px}.rel{min-height:0}}
 </style>
 </head>
@@ -62,7 +72,8 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor
 <main id="stage">
   <canvas id="c" tabindex="0" aria-label="Map of the complex plane with the points of the chosen dust. Arrow keys move, plus and minus zoom."></canvas>
   <div class="tip" id="tip"></div>
-  <div class="zoom"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button><button id="zr" aria-label="Reset the view" style="font-size:16px">⌂</button><button id="zc" aria-label="Fit the unit circle" style="font-size:17px;color:var(--circle);border-color:var(--circle)">◎</button></div>
+  <div class="readout" id="read"></div>
+  <div class="zoom"><button id="zi" aria-label="Zoom in" data-tip="Zoom in">+</button><button id="zo" aria-label="Zoom out" data-tip="Zoom out">−</button><button id="zr" aria-label="Reset the view" data-tip="Back to the first view" style="font-size:16px">⌂</button><button id="zc" aria-label="Fit the unit circle and the fixed point" data-tip="Fit |z| = 1 and ϱ" style="font-size:17px;color:var(--circle);border-color:var(--circle)">◎</button></div>
 </main>
 <script>
 "use strict";
@@ -145,6 +156,10 @@ function paint(){
   if(mode==="E")for(const p of picks){const z=d.info[p].z;if(z.length<2)continue;
     g.strokeStyle=col;g.lineWidth=1.4;g.setLineDash([5,4]);g.beginPath();z.forEach(([a,b],k)=>k?g.lineTo(sx(a),sy(b)):g.moveTo(sx(a),sy(b)));g.closePath();g.stroke();g.setLineDash([])}
   ring(RE,IM,"ϱ","#15203b",5);
+  if(view.s>50&&Math.abs(RE-view.x)<W/2/view.s&&Math.abs(IM-view.y)<H/2/view.s){
+    const a=sx(RE)+11,b=sy(IM)+22;g.font='500 12.5px "Avenir Next","Segoe UI",sans-serif';
+    g.lineJoin="round";g.lineWidth=4;g.strokeStyle="#f2f5f9";g.strokeText("fixed point of exp",a,b);
+    g.fillStyle="#56617a";g.fillText("fixed point of exp",a,b)}
   picks.forEach((p,k)=>ring(X[p],Y[p],"xy"[k],col,8));
 }
 function ring(x,y,t,c,r){const a=sx(x),b=sy(y);g.beginPath();g.arc(a,b,r,0,7);g.lineWidth=6;g.strokeStyle="#fff";g.stroke();g.lineWidth=2.6;g.strokeStyle=c;g.stroke();
@@ -187,19 +202,22 @@ function zoom(f,px=W/2,py=H/2){const x=view.x+(px-W/2)/view.s,y=view.y-(py-H/2)/
 const ptr=new Map();let moved=0,pinch=0;
 cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.offsetX,e.offsetY]);if(ptr.size===1){moved=0;hover=-1}pinch=0});
 cv.addEventListener("pointermove",e=>{const o=ptr.get(e.pointerId);
-  if(!o){const i=nearest(e.offsetX,e.offsetY,22),t=$("tip");if(i!==hover){hover=i;draw()}if(i<0)t.style.display="none";else{t.textContent=mode==="M"?describe(i):cplx(cur().x[i],cur().y[i]);t.style.display="block";t.style.left=Math.min(e.offsetX,W-210)+"px";t.style.top=Math.min(e.offsetY,H-50)+"px"}return}
+  if(!o){const i=nearest(e.offsetX,e.offsetY,22),t=$("tip");if(i!==hover){hover=i;draw()}
+    cv.style.cursor=i<0?"crosshair":"pointer";
+    const ro=$("read");ro.style.display="block";
+    ro.innerHTML="<b>"+cplx(view.x+(e.offsetX-W/2)/view.s,view.y-(e.offsetY-H/2)/view.s)+"</b>";if(i<0)t.style.display="none";else{t.textContent=mode==="M"?describe(i):cplx(cur().x[i],cur().y[i]);t.style.display="block";t.style.left=Math.min(e.offsetX,W-210)+"px";t.style.top=Math.min(e.offsetY,H-50)+"px"}return}
   const dx=e.offsetX-o[0],dy=e.offsetY-o[1];ptr.set(e.pointerId,[e.offsetX,e.offsetY]);moved+=Math.abs(dx)+Math.abs(dy);
   if(ptr.size===2){const[a,b]=[...ptr.values()],q=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)zoom(q/pinch,(a[0]+b[0])/2,(a[1]+b[1])/2);pinch=q;moved=99}
-  else if(moved>6){view.x-=dx/view.s;view.y+=dy/view.s;$("tip").style.display="none";draw()}});
-const up=e=>{if(ptr.delete(e.pointerId)&&e.type==="pointerup"&&!ptr.size&&moved<=8)pick(nearest(e.offsetX,e.offsetY,140));pinch=0};
-cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);cv.addEventListener("pointerleave",()=>$("tip").style.display="none");
+  else if(moved>6){view.x-=dx/view.s;view.y+=dy/view.s;$("tip").style.display="none";cv.style.cursor="grabbing";draw()}});
+const up=e=>{cv.style.cursor="crosshair";if(ptr.delete(e.pointerId)&&e.type==="pointerup"&&!ptr.size&&moved<=8)pick(nearest(e.offsetX,e.offsetY,140));pinch=0};
+cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);cv.addEventListener("pointerleave",()=>{$("tip").style.display="none";$("read").style.display="none";if(hover>=0){hover=-1;draw()}});
 cv.addEventListener("wheel",e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.0016),e.offsetX,e.offsetY)},{passive:false});
 cv.addEventListener("keydown",e=>{const k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(k){view.x+=k[0]*60/view.s;view.y+=k[1]*60/view.s;draw();e.preventDefault()}else if(e.key==="+"||e.key==="=")zoom(1.3);else if(e.key==="-")zoom(1/1.3)});
 $("tM").onclick=()=>setMode("M");$("tE").onclick=()=>setMode("E");$("clear").onclick=()=>{picks=[];panel();draw()};
 $("lev").oninput=e=>{level[mode]=+e.target.value;data[mode]=null;picks=[];ui()};
 $("rand").onclick=()=>{const d=cur(),v=[];for(let i=0;i<d.x.length;i++){const a=sx(d.x[i]),b=sy(d.y[i]);if(a>40&&a<W-60&&b>40&&b<H-40)v.push(i)}if(v.length<2)return;picks=[v[Math.random()*v.length|0]];let j;do j=v[Math.random()*v.length|0];while(j===picks[0]);picks.push(j);panel();draw()};
 $("zi").onclick=()=>zoom(1.5);$("zo").onclick=()=>zoom(1/1.5);$("zr").onclick=()=>{view={...home};draw()};
-$("zc").onclick=()=>{view={x:0,y:0,s:Math.min(W,H)/2.2};draw()};
+$("zc").onclick=()=>{view={x:0,y:.2,s:Math.min((H/2-14)/1.52,(W/2-14)/1.12)};draw()};
 new ResizeObserver(()=>{const r=$("stage").getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;if(!home){home={x:1.2,y:0,s:Math.max(38,Math.min(W/7,H/9))};view={...home}}draw()}).observe($("stage"));
 ui();
 </script>

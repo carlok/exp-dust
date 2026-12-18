@@ -9,9 +9,8 @@ Anthropic's Claude agents, through Claude Code, wrote the proofs, the Lean code 
 proofs. Remarks marked "by hand" are not in Lean. No human referee has read this page.
 
 **What is already in print.** Theorem 1 is, after a change of strips, a result of Devaney and Krych (1984). Theorem 4
-is Lin's (1983). For fixed points, as opposed to cycles, Theorem 2 without π is stated by Pellarin
-([arXiv:1610.04048](https://arxiv.org/abs/1610.04048), p. 2). We did not find the statement for cycles, or Theorem 3,
-in the sources we read; that does not mean that they are new.
+is Lin's (1983). For fixed points, as opposed to cycles, Theorem 2 without π is recorded by Waldschmidt. We did not
+find the statement for cycles, or Theorem 3, in the sources we read; that does not mean that they are new.
 
 ## 1. The equation exp(z) − log(z) = 2πin (no conjecture needed)
 
@@ -53,8 +52,10 @@ So ϱ, its conjugate and π are algebraically independent, and Im(ϱ)/π is tran
 Lean: [`exp_exp_eq`, `solutions_pi_algebraicIndependent`](../ExpDust/Spectrum.lean),
 [`periodicPoints_pi_algebraicIndependent`, `fixedPoint_im_div_pi_transcendental`](https://github.com/carlok/diaz-modulus-lean/blob/master/Diaz/ExpDynamicsMod.lean).
 
-For fixed points alone, the statement is in Pellarin, [arXiv:1610.04048](https://arxiv.org/abs/1610.04048), after
-Marker (2006).
+For fixed points alone, the statement is recorded in M. Waldschmidt, *Variations on Schanuel's conjecture*, slides, 3 January 2025, slide 10: "Schanuel's Conjecture implies
+that z₁, …, z_n are algebraically independent", on a slide whose open problem, due to Federico Pellarin, asks whether
+distinct fixed points of exp are ℚ-linearly independent. Theorem 2 adds the longer cycles, the maps κ·exp and π; and
+it answers Pellarin's question under SC, since algebraic independence implies linear independence.
 
 ## 3. All the maps κ·exp at once
 

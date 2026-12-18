@@ -1,6 +1,7 @@
 # Two dusts
 
-Private working repository. Not refereed, not announced.
+Lean 4 proofs and a small explorer. Not refereed: no referee outside the project has read any of it, and where no
+source is named we did not find one, which does not mean that there is none.
 
 The map exp has a fixed point ϱ = 0.31813… + 1.33723… i. It belongs to two countable sets that are both dense in
 the plane and consist of transcendental numbers:

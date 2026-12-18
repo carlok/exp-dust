@@ -38,8 +38,9 @@ Lean checks the proofs; it does not check that a statement says what the text sa
 
 ## Explorer
 
-[site/index.html](site/index.html) is a page with no dependencies: open it in a browser, pick two points of a dust, and
-it shows the equation between them, or says that there is none if Schanuel's conjecture holds. Not published.
+**[carlok.github.io/exp-dust](https://carlok.github.io/exp-dust/)**: pick two points of a dust, and the page shows
+the equation between them, or says that there is none if Schanuel's conjecture holds. The source is
+[site/index.html](site/index.html), one file with no dependencies.
 
 ## Build
 

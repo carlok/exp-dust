@@ -14,6 +14,10 @@
 \newtheorem*{remark}{Remark}
 
 \newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\W}{\mathrm{W}}
+\newcommand{\Imm}{\operatorname{Im}}
+\newcommand{\Ree}{\operatorname{Re}}
 \newcommand{\Q}{\mathbb{Q}}
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\Qbar}{\overline{\Q}}
@@ -29,28 +33,69 @@
 \maketitle
 
 \begin{abstract}
-The fixed point $\varrho$ of $\exp$ lies in two countable sets that are dense in $\C$ and
-consist of transcendental numbers: its orbit under the M\"obius maps with rational
-coefficients, where any two points satisfy a polynomial equation over $\Q$, and the periodic
-points of $\exp$, where under Schanuel's conjecture no finite subset satisfies one. We state
-the results, say which are ours and which are not, and give the name of each in the Lean~4
-library that proves it.
+The equation $\e^{z} = z$ has no real solution. Over $\C$ it has countably many, one for each
+branch of the Lambert function, and the one in the strip $0 < \Imm z < \pi$ is
+$\varrho = -\W_{-1}(-1) = 0.31813\ldots + 1.33723\ldots\, i$. This note is about two countable
+sets that contain $\varrho$ and are dense in $\C$: the orbit of $\varrho$ under the M\"obius
+maps with rational coefficients, where any two points satisfy a polynomial equation over $\Q$,
+and the periodic points of $\exp$, where under Schanuel's conjecture no finite subset satisfies
+one. We state the results, say which are ours and which are not, and name the theorem that proves
+each in the Lean~4 library that accompanies the note.
 \end{abstract}
 
-\section{Setting}
+\section{What this note is about}
 
-Let $\varrho = 0.31813\ldots + 1.33723\ldots\, i$ be the fixed point of $\exp$ in the strip
-$|\operatorname{Im} z| < \pi$. Write $\mathcal{M}$ for the orbit of $\varrho$ under
-$z \mapsto (az+b)/(cz+d)$ with $a,b,c,d \in \Z$, $ad \neq bc$, and $\mathcal{P}$ for the set of
-periodic points of $\exp$. Both are countable, dense in $\C$, and contain no algebraic number.
-They differ in their arithmetic.
+\subsection{The number}
+
+For real $x$ one has $\e^{x} > x$, so $\e^{z} = z$ has no real solution. Over $\C$ the equation
+is $(-z)\e^{-z} = -1$, and inverting $w \mapsto w\e^{w}$ gives every solution at once:
+\[
+  \{\, z \in \C : \e^{z} = z \,\} = \{\, -\W_{k}(-1) : k \in \Z \,\},
+\]
+where $\W_{k}$ is the $k$-th branch of the Lambert function. The two solutions nearest the origin
+are conjugate. With the usual branch numbering, in which
+$\W_{0}(-1) = -0.31813\ldots + 1.33723\ldots\, i$, the one in the upper half-plane is
+\[
+  \varrho = -\W_{-1}(-1) = 0.31813\ldots + 1.33723\ldots\, i,
+\]
+the unique solution of $\e^{z} = z$ with $0 < \Imm z < \pi$; that last description fixes
+$\varrho$ without reference to any branch convention. Taking the modulus and the argument of
+$\e^{\varrho} = \varrho$ gives
+\[
+  \Ree \varrho = \log|\varrho|, \qquad \Imm \varrho = \arg \varrho,
+\]
+so at $\varrho$ the rectangular and the log-polar coordinates agree \cite{bick}. Also
+$|\exp'(\varrho)| = |\varrho| = 1.37455\ldots > 1$, so $\varrho$ is a repelling fixed point, and
+$\Ree(\varrho)\,\pi = 0.99944\ldots$ sits close to $1$ without being it; Corollary~\ref{c:gap}
+says what that gap is not.
+
+\subsection{The two sets}
+
+Write $\mathcal{M}$ for the orbit of $\varrho$ under the maps $z \mapsto (az+b)/(cz+d)$ with
+$a,b,c,d \in \Z$ and $ad \neq bc$, and $\mathcal{P}$ for the set of periodic points of $\exp$,
+that is the $z$ with $\exp^{k}(z) = z$ for some $k \ge 1$. Both are countable, both are dense in
+$\C$, and neither contains an algebraic number. They differ in their arithmetic, and that
+difference is the subject here: in $\mathcal{M}$ any two points satisfy a polynomial equation
+over $\Q$, while in $\mathcal{P}$, under Schanuel's conjecture, no finite subset does. Sections
+\ref{s:mob} and \ref{s:exp} make this precise, in a form that covers more maps than $\exp$.
+
+\subsection{Prerequisites and scope}
+
+The reader is assumed to know what it means for complex numbers to be algebraically independent
+over $\Q$, and what the transcendence degree of a field extension is. Nothing else is needed:
+periodic points are defined above, the exp-log closure in \S\ref{s:cf}, and the one conjecture
+used is stated now.
 
 \emph{Schanuel's conjecture} (SC): for $z_1,\dots,z_n \in \C$ linearly independent over $\Q$,
 the field $\Q(z_1,\dots,z_n,\e^{z_1},\dots,\e^{z_n})$ has transcendence degree at least $n$
 over~$\Q$. Below, ``under SC'' means that the conjecture is an explicit hypothesis of the
-formal statement, never an axiom.
+statement, in the Lean file as well, never an axiom.
 
-\section{The M\"obius dust}
+This note states results and gives their sources. The proofs are in the Lean files named in
+\S\ref{s:lean}, and in prose in \texttt{docs/periodic-points.md} of the same repository
+\cite{repo}. No knowledge of Lean is needed except to read \S\ref{s:lean}.
+
+\section{The M\"obius dust}\label{s:mob}
 
 \begin{theorem}\label{t:mob}
 $\mathcal{M}$ is dense in $\C$, every element of it is transcendental, and any two elements
@@ -62,7 +107,7 @@ Density and transcendence are Theorem~3.2 and Lemma~3.4 of \cite{rigidity}. The 
 composite M\"obius map between the two points, cleared of denominators. One transcendental
 number therefore carries the whole set.
 
-\section{The exponential dust}
+\section{The exponential dust}\label{s:exp}
 
 \subsection{Where the points are}
 
@@ -123,7 +168,7 @@ coefficients in $\Qbar(\pi)$, is false: for algebraic $\alpha$ that is not a roo
 $f(w) = w + (\e^{w} - \alpha)(\e^{w} - \alpha^{2})$ fixes $L$ and $2L$ with $L = \log\alpha$,
 and $z \mapsto 2z$ does not preserve its set of fixed points.
 
-\subsection{No closed form}
+\subsection{No closed form}\label{s:cf}
 
 Let $\mathcal{L}$ be the smallest algebraically closed subfield of $\C$ closed under $\exp$ and
 under the branches of $\log$ (the exp-log closure, or ``closed form'').
@@ -138,10 +183,10 @@ Under SC, $\varrho \notin \mathcal{L}$, and neither $\operatorname{Re}\varrho$,
 $\operatorname{Im}\varrho$ nor $1 - \pi\operatorname{Re}\varrho$ lies in $\mathcal{L}$.
 \end{corollary}
 
-\section{In Lean}
+\section{In Lean}\label{s:lean}
 
-Everything above except Theorem~\ref{t:mob}'s sources, Misiurewicz's theorem and the numerical
-remarks is proved in Lean~4 with Mathlib (v4.36.0), on top of the library
+Everything above except the sources of Theorem~\ref{t:mob}, Misiurewicz's theorem and the
+numerical remarks is proved in Lean~4 with Mathlib (v4.36.0), on top of the library
 \texttt{diaz-modulus-lean} \cite{diaz}.
 
 \begin{center}
@@ -166,7 +211,7 @@ checks the proofs, not that a statement says what this note says it says.
 \section{Provenance}
 
 Theorems~\ref{t:fam}, \ref{t:dich} and Corollary~\ref{c:gap} answer questions left open in
-Bickford \cite{bick}, where the gap $1 - \pi\operatorname{Re}\varrho = 0.00055\ldots$ is raised;
+Bickford \cite{bick}, where the gap $1 - \pi\Ree\varrho = 0.00055\ldots$ is raised;
 Theorem~\ref{t:strip} answers a further one and is not ours. Where no source
 is named we did not find one, which is not a claim that there is none. Nothing here has been
 refereed.

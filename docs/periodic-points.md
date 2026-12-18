@@ -1,6 +1,8 @@
 # Periodic points of exp, and some questions of Michael Bickford
 
-Let ϱ = 0.31813… + 1.33723… i be the fixed point of exp with 0 < Im ϱ < π. Michael Bickford's paper
+Let ϱ = −W₋₁(−1) = 0.31813… + 1.33723… i be the fixed point of exp with 0 < Im ϱ < π, where W₋₁ is the branch
+of the Lambert function with W₀(−1) = −0.31813… + 1.33723… i. Every solution of eᶻ = z is −W_k(−1) for some
+integer k, since the equation is (−z)e^{−z} = −1. Michael Bickford's paper
 [arXiv:2606.01668](https://arxiv.org/abs/2606.01668) studies ϱ and ends with open questions. This page answers
 three of them: the one on the equation exp(z) − log(z) = 2πin (section 1) without any conjecture, and the ones on
 Im(ϱ)/π and on the gap 1 − Re(ϱ)·π (sections 2 and 4) under Schanuel's conjecture (SC).

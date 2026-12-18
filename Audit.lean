@@ -2,6 +2,10 @@ import ExpDust
 #print axioms ExpDust.Family.cycles_pi_algebraicIndependent
 #print axioms ExpDust.Family.periodicPoints_pi_algebraicIndependent
 #print axioms ExpDust.Family.periodicPoint_unique_param
+#print axioms ExpDust.Linear.algebraicIndependent_of_linearIndependent
+#print axioms ExpDust.Linear.cycles_of_linearIndependent
+#print axioms ExpDust.Linear.linearIndependent_of_algebraicIndependent
+#print axioms ExpDust.Linear.cycles_algebraicIndependent_iff
 #print axioms ExpDust.Moebius.moebiusOrbit_dense
 #print axioms ExpDust.Moebius.transcendental_of_mem_moebiusOrbit
 #print axioms ExpDust.Moebius.moebiusOrbit_relation

@@ -1,0 +1,15 @@
+name = "ExpDust"
+version = "0.1.0"
+defaultTargets = ["ExpDust"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+
+[[require]]
+name = "Diaz"
+git = "https://github.com/carlok/diaz-modulus-lean.git"
+rev = "c89b745"
+
+[[lean_lib]]
+name = "ExpDust"

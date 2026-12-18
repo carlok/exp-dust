@@ -1,0 +1,27 @@
+import ExpDust
+#print axioms ExpDust.Family.cycles_pi_algebraicIndependent
+#print axioms ExpDust.Family.periodicPoints_pi_algebraicIndependent
+#print axioms ExpDust.Family.periodicPoint_unique_param
+#print axioms ExpDust.Moebius.moebiusOrbit_dense
+#print axioms ExpDust.Moebius.transcendental_of_mem_moebiusOrbit
+#print axioms ExpDust.Moebius.moebiusOrbit_relation
+#print axioms ExpDust.Moebius.moebiusOrbit_not_algebraicIndependent
+#print axioms ExpDust.Moebius.fixedPoint_transcendental
+#print axioms ExpDust.Moebius.fixedPoint_im_ne_zero
+#print axioms ExpDust.Moebius.fixedPoint_moebiusOrbit
+#print axioms ExpDust.ClosedForm.liouville_le
+#print axioms ExpDust.ClosedForm.liouville_isExpLogClosed
+#print axioms ExpDust.ClosedForm.lin_linked
+#print axioms ExpDust.ClosedForm.lin
+#print axioms ExpDust.ClosedForm.fixedPoint_not_mem
+#print axioms ExpDust.ClosedForm.I_mem
+#print axioms ExpDust.ClosedForm.pi_mem
+#print axioms ExpDust.ClosedForm.fixedPoint_re_not_mem
+#print axioms ExpDust.ClosedForm.fixedPoint_im_not_mem
+#print axioms ExpDust.ClosedForm.fixedPoint_gap_not_mem
+#print axioms ExpDust.Spectrum.existsUnique_strip
+#print axioms ExpDust.Spectrum.existsUnique_principal
+#print axioms ExpDust.Spectrum.infinite_solutions
+#print axioms ExpDust.Spectrum.exp_exp_eq
+#print axioms ExpDust.Spectrum.two_pi_mul_lt_norm_exp
+#print axioms ExpDust.Spectrum.solutions_pi_algebraicIndependent

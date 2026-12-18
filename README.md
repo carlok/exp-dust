@@ -1,0 +1,56 @@
+# Two dusts
+
+Private working repository. Not refereed, not announced.
+
+The map exp has a fixed point ϱ = 0.31813… + 1.33723… i. It belongs to two countable sets that are both dense in
+the plane and consist of transcendental numbers:
+
+- its images under Möbius maps with rational coefficients, where **any two** points satisfy a polynomial equation;
+- the periodic points of exp, where, if Schanuel's conjecture holds, **no finite number** of points satisfies one.
+
+![Two clouds of points that contain ϱ](docs/figures/two_dusts.png)
+
+This repository proves statements around that contrast in Lean 4, on top of
+[diaz-modulus-lean](https://github.com/carlok/diaz-modulus-lean). The text with proofs is in
+[docs/periodic-points.md](docs/periodic-points.md). Three of the results answer open questions in Michael
+Bickford's paper [arXiv:2606.01668](https://arxiv.org/abs/2606.01668).
+
+| Lean | Statement | Assumes Schanuel |
+|---|---|---|
+| [`Moebius.fixedPoint_moebiusOrbit`](ExpDust/MoebiusDust.lean) | the Möbius dust of a fixed point of exp is dense, all its points are transcendental, any two are algebraically dependent | no |
+| [`Spectrum.existsUnique_strip`](ExpDust/Spectrum.lean) | exp(z) − log(z) = 2πin, n ≥ 1, has exactly one solution in each strip (2m − 1)π < Im z ≤ (2m + 1)π | no |
+| [`Spectrum.solutions_pi_algebraicIndependent`](ExpDust/Spectrum.lean) | all those solutions, with π, are algebraically independent | yes |
+| [`Family.periodicPoints_pi_algebraicIndependent`](ExpDust/Family.lean) | all periodic points of all maps κ·exp, κ ≠ 0 algebraic, with π, are algebraically independent | yes |
+| [`ClosedForm.lin`](ExpDust/NoClosedForm.lean) | F.-C. Lin's theorem (1983): if f(a, eᵃ) = 0 with a ≠ 0 and f irreducible in both variables, a has no closed form | yes |
+| [`ClosedForm.fixedPoint_gap_not_mem`](ExpDust/NoClosedForm.lean) | 1 − Re(ϱ)·π has no closed form | yes |
+
+Every theorem depends only on the axioms `propext`, `Classical.choice` and `Quot.sound`
+(`lake env lean Audit.lean`). "Assumes Schanuel" means that the conjecture is an explicit hypothesis
+`hS : SchanuelConjecture`.
+
+**Who did what.** Anthropic's Claude agents, through Claude Code, wrote the proofs, the Lean code and the text.
+Lean checks the proofs; it does not check that a statement says what the text says.
+
+**Not proved here.** That the periodic points of exp are dense: this is a theorem of Misiurewicz (1981), which we cite.
+
+## Build
+
+Lean and Mathlib v4.36.0.
+
+```
+lake exe cache get
+lake build
+```
+
+## Related repositories and pages
+
+- [diaz-modulus-lean](https://github.com/carlok/diaz-modulus-lean): the library used here; cycles of exp, sin and cos,
+  towers of exponentials, Lindemann–Weierstrass, consequences of Schanuel's conjecture.
+- [openai-math-v436-four-exp](https://github.com/carlok/openai-math-v436-four-exp) and
+  [openai-schanuel-build-check](https://github.com/carlok/openai-schanuel-build-check): a port and a build check of the
+  proof of Schanuel's conjecture that OpenAI published in December 2026.
+- [moebius-transcendental-lean](https://github.com/carlok/moebius-transcendental-lean): Möbius maps with algebraic
+  coefficients and complex conjugation acting on transcendental numbers.
+- [moebius-symmetry-curves-lean](https://github.com/carlok/moebius-symmetry-curves-lean) and
+  [curve-symmetry-lean](https://github.com/carlok/curve-symmetry-lean): symmetries of real curves.
+- [carlok.github.io](https://carlok.github.io/), and the [GigaLean index](https://gigalean.org/@carlok) of these repositories.

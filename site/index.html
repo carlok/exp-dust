@@ -136,7 +136,7 @@ function paint(){
   if(view.s>8){                                            /* the unit circle |z| = 1 */
     g.strokeStyle="#9a6a0d";g.lineWidth=1.6;g.globalAlpha=.9;
     g.beginPath();g.arc(sx(0),sy(0),view.s,0,7);g.stroke();g.globalAlpha=1;
-    if(view.s>26){const a=sx(0)+6,b=sy(0)-view.s-7;g.font='600 13px "Avenir Next","Segoe UI",sans-serif';
+    if(view.s>26){const a=sx(0)-view.s*.72-46,b=sy(0)+view.s*.72+16;   /* lower left, clear of ϱ */g.font='600 13px "Avenir Next","Segoe UI",sans-serif';
       g.lineJoin="round";g.lineWidth=4;g.strokeStyle="#f2f5f9";g.strokeText("|z| = 1",a,b);
       g.fillStyle="#9a6a0d";g.fillText("|z| = 1",a,b)}}
   if(hover>=0&&hover<X.length&&!picks.includes(hover)){

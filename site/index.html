@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="light">
 <title>Two dusts: pick two points and see if they are related</title>
 <style>
-:root{--ink:#15203b;--soft:#56617a;--line:#cfd6e2;--paper:#f2f5f9;--card:#fff;--mob:#1463b8;--exp:#c41f5b;--now:var(--mob)}
+:root{--ink:#15203b;--soft:#56617a;--line:#cfd6e2;--paper:#f2f5f9;--card:#fff;--mob:#1463b8;--exp:#c41f5b;--circle:#9a6a0d;--now:var(--mob)}
 body.exp{--now:var(--exp)}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
@@ -62,7 +62,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor
 <main id="stage">
   <canvas id="c" tabindex="0" aria-label="Map of the complex plane with the points of the chosen dust. Arrow keys move, plus and minus zoom."></canvas>
   <div class="tip" id="tip"></div>
-  <div class="zoom"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button><button id="zr" aria-label="Reset the view" style="font-size:16px">⌂</button></div>
+  <div class="zoom"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button><button id="zr" aria-label="Reset the view" style="font-size:16px">⌂</button><button id="zc" aria-label="Fit the unit circle" style="font-size:17px;color:var(--circle);border-color:var(--circle)">◎</button></div>
 </main>
 <script>
 "use strict";
@@ -133,6 +133,15 @@ function paint(){
   const r=Math.min(3.2,1.5+view.s/900),X=d.x,Y=d.y;g.fillStyle=col;g.globalAlpha=.72;
   for(let i=0;i<X.length;i++){const x=X[i],y=Y[i];if(x>left&&x<right&&y>bot&&y<top)g.fillRect(sx(x)-r/2,sy(y)-r/2,r,r)}
   g.globalAlpha=1;
+  if(view.s>8){                                            /* the unit circle |z| = 1 */
+    g.strokeStyle="#9a6a0d";g.lineWidth=1.6;g.globalAlpha=.9;
+    g.beginPath();g.arc(sx(0),sy(0),view.s,0,7);g.stroke();g.globalAlpha=1;
+    if(view.s>26){const a=sx(0)+6,b=sy(0)-view.s-7;g.font='600 13px "Avenir Next","Segoe UI",sans-serif';
+      g.lineJoin="round";g.lineWidth=4;g.strokeStyle="#f2f5f9";g.strokeText("|z| = 1",a,b);
+      g.fillStyle="#9a6a0d";g.fillText("|z| = 1",a,b)}}
+  if(hover>=0&&hover<X.length&&!picks.includes(hover)){
+    g.strokeStyle=col;g.lineWidth=1.6;g.globalAlpha=.9;
+    g.beginPath();g.arc(sx(X[hover]),sy(Y[hover]),7,0,7);g.stroke();g.globalAlpha=1}
   if(mode==="E")for(const p of picks){const z=d.info[p].z;if(z.length<2)continue;
     g.strokeStyle=col;g.lineWidth=1.4;g.setLineDash([5,4]);g.beginPath();z.forEach(([a,b],k)=>k?g.lineTo(sx(a),sy(b)):g.moveTo(sx(a),sy(b)));g.closePath();g.stroke();g.setLineDash([])}
   ring(RE,IM,"ϱ","#15203b",5);
@@ -162,27 +171,27 @@ function panel(){
       why.textContent="An equation with whole-number coefficients. Every pair in this dust has one, so the whole cloud carries a single transcendental number. Proved, with no conjecture."}
     else{eq.textContent="No polynomial equation";why.textContent="If Schanuel’s conjecture holds, no polynomial equation with rational coefficients links x and y. The same is true for any finite number of points of this dust, even with π added."}
     el.append(eq,why)}
-  else{why.textContent=picks.length?"":"Click the plane, or use the button below.";el.append(why)}
+  else{why.textContent=picks.length?"Click again for the second point.":"Click anywhere on the plane: the nearest point of the dust is taken.";el.append(why)}
 }
 function ui(){
   document.body.classList.toggle("exp",mode==="E");$("tM").setAttribute("aria-pressed",mode==="M");$("tE").setAttribute("aria-pressed",mode==="E");
   const n=cur().x.length.toLocaleString("en");
   $("what").innerHTML=mode==="M"?'All numbers <span class="m">(aϱ + b) / (cϱ + d)</span> with whole <span class="m">a, b, c, d</span> and <span class="m">ad ≠ bc</span>.':"All numbers that come back to themselves when you apply exp again and again. The strips tell which branch of the logarithm undoes each step.";
   const l=$("lev");l.max=mode==="M"?10:9;l.value=level[mode];$("levName").textContent=mode==="M"?"Coefficients up to":"Cycles up to length";$("levOut").textContent=`${level[mode]}  (${n} points)`;
-  $("foot").innerHTML=(mode==="M"?"Density, transcendence and the equation are proved in Lean.":"Independence under Schanuel’s conjecture is proved in Lean. Density is a theorem of Misiurewicz (1981).")+' Only part of each dust is drawn. Made with Claude. <a href="https://github.com/carlok/exp-dust">Proofs and code</a>';
+  $("foot").innerHTML=(mode==="M"?"Density, transcendence and the equation are proved in Lean.":"Independence under Schanuel’s conjecture is proved in Lean. Density is a theorem of Misiurewicz (1981).")+' Both axes are at the same scale, so |z| = 1 is the gold circle. Only part of each dust is drawn. Made with Claude. <a href="https://github.com/carlok/exp-dust">Proofs and code</a>';
   panel();draw()}
 function setMode(m){mode=m;picks=[];hover=-1;$("tip").style.display="none";ui()}
 function nearest(px,py,max){const d=cur(),X=d.x,Y=d.y;let b=-1,bd=max*max;for(let i=0;i<X.length;i++){const u=sx(X[i])-px,v=sy(Y[i])-py,q=u*u+v*v;if(q<bd){bd=q;b=i}}return b}
 function pick(i){if(i<0)return;if(picks.length>=2)picks=[];if(picks[0]!==i)picks.push(i);panel();draw()}
 function zoom(f,px=W/2,py=H/2){const x=view.x+(px-W/2)/view.s,y=view.y-(py-H/2)/view.s,s=Math.min(2e5,Math.max(6,view.s*f));view={s,x:x-(px-W/2)/s,y:y+(py-H/2)/s};draw()}
 const ptr=new Map();let moved=0,pinch=0;
-cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.offsetX,e.offsetY]);if(ptr.size===1)moved=0;pinch=0});
+cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.offsetX,e.offsetY]);if(ptr.size===1){moved=0;hover=-1}pinch=0});
 cv.addEventListener("pointermove",e=>{const o=ptr.get(e.pointerId);
-  if(!o){const i=nearest(e.offsetX,e.offsetY,14),t=$("tip");hover=i;if(i<0)t.style.display="none";else{t.textContent=mode==="M"?describe(i):cplx(cur().x[i],cur().y[i]);t.style.display="block";t.style.left=Math.min(e.offsetX,W-210)+"px";t.style.top=Math.min(e.offsetY,H-50)+"px"}return}
+  if(!o){const i=nearest(e.offsetX,e.offsetY,22),t=$("tip");if(i!==hover){hover=i;draw()}if(i<0)t.style.display="none";else{t.textContent=mode==="M"?describe(i):cplx(cur().x[i],cur().y[i]);t.style.display="block";t.style.left=Math.min(e.offsetX,W-210)+"px";t.style.top=Math.min(e.offsetY,H-50)+"px"}return}
   const dx=e.offsetX-o[0],dy=e.offsetY-o[1];ptr.set(e.pointerId,[e.offsetX,e.offsetY]);moved+=Math.abs(dx)+Math.abs(dy);
   if(ptr.size===2){const[a,b]=[...ptr.values()],q=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)zoom(q/pinch,(a[0]+b[0])/2,(a[1]+b[1])/2);pinch=q;moved=99}
-  else if(moved>4){view.x-=dx/view.s;view.y+=dy/view.s;$("tip").style.display="none";draw()}});
-const up=e=>{if(ptr.delete(e.pointerId)&&e.type==="pointerup"&&!ptr.size&&moved<=4)pick(nearest(e.offsetX,e.offsetY,e.pointerType==="touch"?28:16));pinch=0};
+  else if(moved>6){view.x-=dx/view.s;view.y+=dy/view.s;$("tip").style.display="none";draw()}});
+const up=e=>{if(ptr.delete(e.pointerId)&&e.type==="pointerup"&&!ptr.size&&moved<=8)pick(nearest(e.offsetX,e.offsetY,140));pinch=0};
 cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);cv.addEventListener("pointerleave",()=>$("tip").style.display="none");
 cv.addEventListener("wheel",e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.0016),e.offsetX,e.offsetY)},{passive:false});
 cv.addEventListener("keydown",e=>{const k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(k){view.x+=k[0]*60/view.s;view.y+=k[1]*60/view.s;draw();e.preventDefault()}else if(e.key==="+"||e.key==="=")zoom(1.3);else if(e.key==="-")zoom(1/1.3)});
@@ -190,6 +199,7 @@ $("tM").onclick=()=>setMode("M");$("tE").onclick=()=>setMode("E");$("clear").onc
 $("lev").oninput=e=>{level[mode]=+e.target.value;data[mode]=null;picks=[];ui()};
 $("rand").onclick=()=>{const d=cur(),v=[];for(let i=0;i<d.x.length;i++){const a=sx(d.x[i]),b=sy(d.y[i]);if(a>40&&a<W-60&&b>40&&b<H-40)v.push(i)}if(v.length<2)return;picks=[v[Math.random()*v.length|0]];let j;do j=v[Math.random()*v.length|0];while(j===picks[0]);picks.push(j);panel();draw()};
 $("zi").onclick=()=>zoom(1.5);$("zo").onclick=()=>zoom(1/1.5);$("zr").onclick=()=>{view={...home};draw()};
+$("zc").onclick=()=>{view={x:0,y:0,s:Math.min(W,H)/2.2};draw()};
 new ResizeObserver(()=>{const r=$("stage").getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;if(!home){home={x:1.2,y:0,s:Math.max(38,Math.min(W/7,H/9))};view={...home}}draw()}).observe($("stage"));
 ui();
 </script>

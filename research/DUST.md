@@ -22,6 +22,12 @@ The four lines above fit a guess: *the only relations are those forced by the af
 `Q̄(π)` that send `Per(f)` onto itself.* For `sin` that group is `{±1}`, for `z + e^z − 1` it contains `z ↦ z + 2πi`,
 and for `exp` and `cos` it is trivial, because `exp(z + 2πi) = exp z` is not `z + 2πi`.
 
+It is close to a printed conjecture. Kisaka (RIMS Kôkyûroku 1087 (1999), p. 10) conjectures, for a transcendental
+entire `f` and `ν` a finite-order rotation or a translation, that `ν(J(f)) = J(f)` holds only when `J(f) = ℂ` or a
+functional equation `f∘ν = ν^l∘f` forces it. By Baker (1968) the Julia set is the closure of the repelling periodic
+points, so that is the same kind of statement for `J` in place of `Per`. Our guess allowed any affine map with
+coefficients in `Q̄(π)`, and that is exactly what breaks.
+
 **It is false.** Take an algebraic `α ≠ 0` which is not a root of unity, and
 
     f(z) = z + (e^z − α)(e^z − α²) = z + e^{2z} − (α + α²)e^z + α³,
@@ -80,8 +86,31 @@ linearly independent (that is the hard theorem in `ExpDust/Family.lean`), while 
 they are not, by the counterexample above. Deciding linear independence from the coefficients of `λ` and `Q` is
 the next problem.
 
+**Algebraic periodic points.** They do occur: `e^z − 1` fixes 0. For the family `κe^z + c` that is the only case,
+and the proof is one line: `e^α = (α − c)/κ` algebraic forces `α = 0` by Hermite–Lindemann, hence `c = −κ`. In
+general, Shkop ([arXiv:0910.2989](https://arxiv.org/abs/0910.2989)) bounds the algebraic **fixed** points of any map
+here, because `f(z) − z` is an exponential polynomial. For period ≥ 2, `f^k(z) − z` is an iterated exponential and
+Shkop does not apply; we found nothing in print that bounds the algebraic points of period ≥ 2.
+
+**What is known about symmetries.** For a polynomial `P` the symmetry group is finite: rotations about the centroid
+(Beardon, Bull. LMS 22 (1990), Thm 5). For transcendental entire maps there is no classification, but centraliser
+theorems cover our examples. Kisaka's Prop. 7(2): `f(z + c) = f(z) + nc` holds exactly when
+`f(z) = g(e^{2πiz/c}) + nz`, which is our class with integer `λ`. Zheng's theorem on `f = P(e^z) + Q(e^{−z})` gives
+`{±1}` for `sin`; Zheng–Zhou's theorem on `f = Q + Re^P` gives only `f` itself for `κe^z + c`. On the arithmetic
+side, Fischler–Rivoal ([arXiv:2503.20345](https://arxiv.org/abs/2503.20345), Thm 4.1) show that under SC the ideal
+of relations at a zero of an exponential polynomial is principal, which is the same move as ours, one point at a
+time.
+
 **Outside the class.** `sin` and `cos` are not of the form `λ·w + Q(e^w)`: their exponent is `iw`, not `w`. The
 same proof works for them after applying it to the family `i·z_j`, and more generally for `f(w) = λ·w + Q(e^{αw})`
 with `α` algebraic, provided the linear independence is read for the family `α z_j`. A general exponential
 polynomial, with several incommensurable exponents `α_j`, is not covered: there the family fed to Schanuel is
 `{α_j z_i}`, and nothing yet controls its linear independence.
+
+**A caveat on conjugation.** With real coefficients `Per(f)` is stable under `z ↦ z̄`, which is not affine over
+`Q̄(π)`. It costs nothing here: conjugation gives no algebraic relation over `ℚ`, and the theorem confirms it, since
+`z` and `z̄` are ℚ-linearly independent whenever `z` is not real.
+
+**Sources.** The literature search behind this note is in the session scratchpad; the statements above were checked
+against Waldschmidt's slides and Kisaka's paper directly. Several of the centraliser theorems were read only through
+a survey, so quote them from the originals before using them anywhere public.

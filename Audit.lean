@@ -1,4 +1,12 @@
 import ExpDust
+#print axioms ExpDust.Affine.cycles_pi_algebraicIndependent
+#print axioms ExpDust.Affine.periodicPoints_pi_algebraicIndependent
+#print axioms ExpDust.Bickford.fixedPoint_re_ne_zero
+#print axioms ExpDust.Bickford.exp_conj_fixedPoint
+#print axioms ExpDust.Bickford.lattice_eq_one_iff
+#print axioms ExpDust.Bickford.lattice_free_iff
+#print axioms ExpDust.Bickford.linearIndependent_iff
+#print axioms ExpDust.Bickford.algebraicIndependent_iff
 #print axioms ExpDust.Family.cycles_pi_algebraicIndependent
 #print axioms ExpDust.Family.periodicPoints_pi_algebraicIndependent
 #print axioms ExpDust.Family.periodicPoint_unique_param

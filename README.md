@@ -33,6 +33,9 @@ Michael Bickford's [arXiv:2606.01668](https://arxiv.org/abs/2606.01668).
 | Those solutions, with π, are algebraically independent | [`Spectrum.solutions_pi_algebraicIndependent`](ExpDust/Spectrum.lean) | yes | ours |
 | All periodic points of all maps κ·exp, κ ≠ 0 algebraic, with π, are algebraically independent | [`Family.periodicPoints_pi_algebraicIndependent`](ExpDust/Family.lean) | yes | the fixed-point case is in Waldschmidt's slides; the rest ours |
 | For the maps w ↦ λw + Q(eʷ) with algebraic data, periodic points are algebraically independent with π exactly when they are ℚ-linearly independent with 2πi | [`Linear.cycles_algebraicIndependent_iff`](ExpDust/Linear.lean) | yes | ours |
+| All periodic points of all maps w ↦ κ·eʷ + c with κ ≠ 0 and c algebraic, whose orbit avoids 0, with π, are algebraically independent | [`Affine.periodicPoints_pi_algebraicIndependent`](ExpDust/Affine.lean) | yes | ours; generalises the line above |
+| The set of zᵐ·(conj z)ⁿ for a fixed point z of exp is free exactly when Im(z)/π is irrational | [`Bickford.lattice_free_iff`](ExpDust/Bickford.lean) | no | Theorem 8 of arXiv:2606.01668 |
+| That same condition is, under Schanuel, the algebraic independence of z, conj z and π | [`Bickford.algebraicIndependent_iff`](ExpDust/Bickford.lean) | yes | converts Open Question 2 of arXiv:2606.01668 |
 | If f(a, eᵃ) = 0 with a ≠ 0 and f irreducible in both variables, then a has no closed form | [`ClosedForm.lin`](ExpDust/NoClosedForm.lean) | yes | F.-C. Lin 1983, quoted through Chow |
 | 1 − Re(ϱ)·π has no closed form | [`ClosedForm.fixedPoint_gap_not_mem`](ExpDust/NoClosedForm.lean) | yes | ours |
 

@@ -114,3 +114,37 @@ polynomial, with several incommensurable exponents `α_j`, is not covered: there
 **Sources.** The literature search behind this note is in the session scratchpad; the statements above were checked
 against Waldschmidt's slides and Kisaka's paper directly. Several of the centraliser theorems were read only through
 a survey, so quote them from the originals before using them anywhere public.
+
+## Where the two dusts meet
+
+Write `M` for the Möbius dust `{ (aϱ + b)/(cϱ + d) : a, b, c, d ∈ ℤ, ad ≠ bc }` and `E` for the periodic points of
+`exp`. Both contain ϱ. Under Schanuel's conjecture they contain nothing else in common:
+
+> **M ∩ E = {ϱ}**, assuming Schanuel's conjecture.
+
+*Proof.* Let `z ∈ M ∩ E`, `z ≠ ϱ`. Then `z ∈ ℚ(ϱ)`, so `z` and `ϱ` are algebraically dependent over `ℚ`, and
+`{ϱ, z, π}` is dependent. They are distinct periodic points of `exp`, which is the case `λ = 0`, `Q = X` of the
+family (`cycles_algebraicIndependent_iff` asks only `IsAlgebraic ℚ (lam i)` and `0 < (Q i).natDegree`, and `0` is
+algebraic), so the dichotomy makes `2πi, ϱ, z` ℚ-linearly dependent: `α·2πi + βϱ + γz = 0` with rationals not all
+zero. `γ = 0` would put `ϱ` in `ℚ·πi`, against `Re ϱ ≠ 0`; so `z = uϱ + 2πiv` with `u, v ∈ ℚ`. Multiplying
+`z = (aϱ + b)/(cϱ + d)` out gives `uc·ϱ² + 2ivc·πϱ + (ud − a)·ϱ + 2ivd·π − b = 0`. Under the same conjecture `ϱ`
+and `π` are algebraically independent over `ℚ` (dichotomy with `n = 1`, since `Re ϱ ≠ 0` makes `2πi` and `ϱ`
+ℚ-linearly independent), hence over `ℚ(i)`, so every coefficient vanishes: `b = 0`, then `a ≠ 0` and `d ≠ 0` by
+`ad ≠ bc`, then `v = 0` and `c = 0`. So `z = qϱ` with `q = a/d ∈ ℚ`, `q ≠ 0`.
+
+Now take `w = e^{qϱ}`, again a periodic point. If `w = ϱ` then `qϱ = ϱ + 2πik`, and `k ≠ 0` would put `ϱ` in
+`ℚ·πi`, so `q = 1`. If `w ≠ ϱ`, then `w^d = e^{aϱ} = ϱ^a`, so `w` is algebraic over `ℚ(ϱ)` and `{ϱ, w, π}` is
+dependent; the dichotomy gives `w = u′ϱ + 2πiv′` with `u′, v′ ∈ ℚ`, and `(u′X + 2iv′Y)^d − X^a` vanishes at
+`(ϱ, π)`. Its `X^a Y^0` coefficient is `−1` unless `a = d` (for `a < 0`, clear denominators first: the constant
+term is `−1`), so the polynomial is non-zero, contradicting the algebraic independence of `ϱ` and `π`. Hence
+`a = d`, that is `q = 1`. ∎
+
+`0` is in neither set: `aϱ + b = 0` forces `a = b = 0` against `ad ≠ bc`, and the `exp`-orbit of `0` escapes. No
+rational at all lies in `M`, by the same computation.
+
+**Status.** Refereed on 2026-12-19 by two blind referees, independently: both found the argument correct, both
+produced the second half (the step from `z = qϱ` to `q = 1`) on their own, and both graded it tier 2, a short
+corollary of the dichotomy. The statement itself was not found in the sources they read; the only close search hit
+was this repository. The nearest neighbour in the literature, verified at source, is Marques and Sondow,
+arXiv:1010.6216, which proves under Schanuel that `z` is transcendental when `a^{a^z} = z` with `a` algebraic and
+`z` irrational.

@@ -168,6 +168,19 @@ coefficients in $\Qbar(\pi)$, is false: for algebraic $\alpha$ that is not a roo
 $f(w) = w + (\e^{w} - \alpha)(\e^{w} - \alpha^{2})$ fixes $L$ and $2L$ with $L = \log\alpha$,
 and $z \mapsto 2z$ does not preserve its set of fixed points.
 
+\subsection{The multiplier}
+
+\begin{theorem}\label{t:mult}
+Let $\lambda \in \R$ and let $z$ satisfy $\e^{z} = \lambda z$, $\pi\Ree z = 1$ and
+$\Imm z \neq 0$. Under SC, $\lambda$, $\pi$ and $\Imm z$ are algebraically independent over
+$\Q$; in particular $\lambda$ is transcendental.
+\end{theorem}
+
+With $y = \Imm z$ one has $\tan y = \pi y$ and $\lambda = \pi\e^{1/\pi}\cos y$; on the branch
+near $\varrho$, $y = 1.33708\ldots$ and $\lambda = 1.00025582512977\ldots$. Bickford asked for
+this $\lambda$ by mail and guessed that it is transcendental; the theorem is here with his
+permission.
+
 \subsection{No closed form}\label{s:cf}
 
 Let $\mathcal{L}$ be the smallest algebraically closed subfield of $\C$ closed under $\exp$ and
@@ -198,6 +211,7 @@ Theorem~\ref{t:mob} & \pointer{Moebius.fixedPoint\_moebiusOrbit} \\
 Theorem~\ref{t:strip} & \pointer{Spectrum.existsUnique\_strip} \\
 Theorem~\ref{t:fam} & \pointer{Family.periodicPoints\_pi\_algebraicIndependent} \\
 Theorem~\ref{t:dich} & \pointer{Linear.cycles\_algebraicIndependent\_iff} \\
+Theorem~\ref{t:mult} & \pointer{Multiplier.multiplier\_algebraicIndependent} \\
 Theorem~\ref{t:lin} & \pointer{ClosedForm.lin} \\
 Corollary~\ref{c:gap} & \pointer{ClosedForm.fixedPoint\_gap\_not\_mem} \\
 \hline
@@ -212,7 +226,8 @@ checks the proofs, not that a statement says what this note says it says.
 
 Theorems~\ref{t:fam}, \ref{t:dich} and Corollary~\ref{c:gap} answer questions left open in
 Bickford \cite{bick}, where the gap $1 - \pi\Ree\varrho = 0.00055\ldots$ is raised;
-Theorem~\ref{t:strip} answers a further one and is not ours. Where no source
+Theorem~\ref{t:strip} answers a further one and is not ours; Theorem~\ref{t:mult} answers a
+question Bickford asked by mail. Where no source
 is named we did not find one, which is not a claim that there is none. Nothing here has been
 refereed.
 

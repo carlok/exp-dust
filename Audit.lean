@@ -21,6 +21,10 @@ import ExpDust
 #print axioms ExpDust.Moebius.fixedPoint_transcendental
 #print axioms ExpDust.Moebius.fixedPoint_im_ne_zero
 #print axioms ExpDust.Moebius.fixedPoint_moebiusOrbit
+#print axioms ExpDust.Multiplier.solution_conj_pi_algebraicIndependent
+#print axioms ExpDust.Multiplier.multiplier_eq
+#print axioms ExpDust.Multiplier.multiplier_algebraicIndependent
+#print axioms ExpDust.Multiplier.multiplier_transcendental
 #print axioms ExpDust.ClosedForm.liouville_le
 #print axioms ExpDust.ClosedForm.liouville_isExpLogClosed
 #print axioms ExpDust.ClosedForm.lin_linked

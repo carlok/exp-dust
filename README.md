@@ -14,13 +14,14 @@ periodic points of exp, on hairs around the unit circle. ϱ is ringed in both.](
 
 This repository proves that contrast in Lean 4, on top of
 [diaz-modulus-lean](https://github.com/carlok/diaz-modulus-lean). Three of the results answer open questions in
-Michael Bickford's [arXiv:2606.01668](https://arxiv.org/abs/2606.01668).
+Michael Bickford's [arXiv:2606.01668](https://arxiv.org/abs/2606.01668); a fourth answers a question he asked by
+mail, and is here with his permission.
 
 - **[carlok.github.io/exp-dust](https://carlok.github.io/exp-dust/)** — pick two points of a dust and read the
   equation between them, or see that there is none. Source: [site/index.html](site/index.html), one file, no
   dependencies.
 - **[docs/periodic-points.md](docs/periodic-points.md)** — the same theorems in prose, with the proofs.
-- **[paper/exp-dust.pdf](paper/exp-dust.pdf)** — three pages, statements only, with the sources and the Lean
+- **[paper/exp-dust.pdf](paper/exp-dust.pdf)** — four pages, statements only, with the sources and the Lean
   names. LaTeX source and a Makefile next to it.
 - **[research/DUST.md](research/DUST.md)** — which maps give which dust. Open, with one guess already dead.
 
@@ -36,6 +37,7 @@ Michael Bickford's [arXiv:2606.01668](https://arxiv.org/abs/2606.01668).
 | All periodic points of all maps w ↦ κ·eʷ + c with κ ≠ 0 and c algebraic, whose orbit avoids 0, with π, are algebraically independent | [`Affine.periodicPoints_pi_algebraicIndependent`](ExpDust/Affine.lean) | yes | ours; generalises the line above |
 | The set of zᵐ·(conj z)ⁿ for a fixed point z of exp is free exactly when Im(z)/π is irrational | [`Bickford.lattice_free_iff`](ExpDust/Bickford.lean) | no | Theorem 8 of arXiv:2606.01668 |
 | That same condition is, under Schanuel, the algebraic independence of z, conj z and π | [`Bickford.algebraicIndependent_iff`](ExpDust/Bickford.lean) | yes | converts Open Question 2 of arXiv:2606.01668 |
+| If exp(z) = λz with λ real, Re(z)·π = 1 and Im z ≠ 0, then λ, π and Im z are algebraically independent; so λ = 1.00025582512977…, on the branch near ϱ, is transcendental | [`Multiplier.multiplier_algebraicIndependent`](ExpDust/Multiplier.lean) | yes | question and guess of M. Bickford, by mail, added with his permission |
 | If f(a, eᵃ) = 0 with a ≠ 0 and f irreducible in both variables, then a has no closed form | [`ClosedForm.lin`](ExpDust/NoClosedForm.lean) | yes | F.-C. Lin 1983, quoted through Chow |
 | 1 − Re(ϱ)·π has no closed form | [`ClosedForm.fixedPoint_gap_not_mem`](ExpDust/NoClosedForm.lean) | yes | ours |
 

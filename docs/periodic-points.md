@@ -5,7 +5,8 @@ of the Lambert function with W₀(−1) = −0.31813… + 1.33723… i. Every so
 integer k, since the equation is (−z)e^{−z} = −1. Michael Bickford's paper
 [arXiv:2606.01668](https://arxiv.org/abs/2606.01668) studies ϱ and ends with open questions. This page answers
 three of them: the one on the equation exp(z) − log(z) = 2πin (section 1) without any conjecture, and the ones on
-Im(ϱ)/π and on the gap 1 − Re(ϱ)·π (sections 2 and 4) under Schanuel's conjecture (SC).
+Im(ϱ)/π and on the gap 1 − Re(ϱ)·π (sections 2 and 4) under Schanuel's conjecture (SC). Section 6 answers a
+question he asked by mail.
 
 Anthropic's Claude agents, through Claude Code, wrote the proofs, the Lean code and this page. Lean checks the
 proofs. Remarks marked "by hand" are not in Lean. No human referee has read this page.
@@ -125,3 +126,27 @@ choice of branches of log on the right ([script](figures/two_dusts.py)).
 **Towers.** A third construction starts from an algebraic number x ≠ 0 and repeats the two maps v ↦ e^v and
 v ↦ e^{iv}. Under SC all the numbers obtained are algebraically independent
 ([`fork_algebraicIndependent`](https://github.com/carlok/diaz-modulus-lean/blob/master/Diaz/ExpDynamics.lean)). We do not know whether this set is dense.
+
+## 6. The multiplier in exp(z) = λz
+
+Michael Bickford asked us by mail which real λ gives a solution of exp(z) = λz with Re(z)·π = 1 on the branch
+near ϱ, and guessed that this λ is transcendental. The question and the guess are his; this section is here with
+his permission.
+
+**Theorem 6 (SC).** Let λ be real, exp(z) = λz, Re(z)·π = 1 and y = Im(z) ≠ 0. Then λ, π and y are algebraically
+independent over ℚ. In particular λ is transcendental.
+
+*Proof.* Since λ is real, z̄ is a solution too. Real and imaginary parts give e^{1/π} cos y = λ/π and
+e^{1/π} sin y = λy, so tan y = πy and λ = π·e^{1/π}·cos y. The numbers z, z̄ and iπ are linearly independent over
+ℚ: in a relation az + bz̄ + ciπ = 0 the real part gives b = −a and the imaginary part 2ay + cπ = 0; if a ≠ 0, then y
+is a non-zero rational multiple of π, so tan y is algebraic while πy is not. The exponentials of z, z̄ and iπ are
+λz, λz̄ and −1, so SC gives transcendence degree at least 3 for ℚ(z, z̄, iπ, λ). That field is algebraic over
+ℚ(λ, π, y), because z = 1/π + iy. ∎
+
+On the branch near ϱ, y = 1.3370838759713… and λ = 1.00025582512977…; these digits are numerical, not in Lean.
+More generally, for every real algebraic λ ≠ 0 and every non-real solution z of exp(z) = λz, the numbers z, z̄
+and π are algebraically independent under SC: z and z̄ are distinct fixed points of κ·exp with κ = 1/λ, so
+Theorem 3 applies.
+
+Lean: [`multiplier_eq`, `multiplier_algebraicIndependent`, `multiplier_transcendental`,
+`solution_conj_pi_algebraicIndependent`](../ExpDust/Multiplier.lean).

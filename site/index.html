@@ -12,19 +12,31 @@ body.exp{--now:var(--exp)}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
 body{display:grid;grid-template-columns:minmax(300px,372px) 1fr;background:var(--paper);color:var(--ink);font:16px/1.5 "Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif}
-aside{padding:26px 24px 20px;overflow:auto;background:var(--card);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:18px}
+aside{padding:22px 24px 20px;overflow:auto;background:var(--card);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:16px}
 aside>*{flex-shrink:0}
 h1{font-size:34px;line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:700}
 p{margin:0}
 .m{font-family:"STIX Two Math","Cambria Math","Times New Roman",serif;font-size:1.08em;white-space:nowrap}
+.bar{display:flex;align-items:center;gap:12px;justify-content:space-between}
+#menu{flex:none;width:44px;height:44px;border:1.5px solid var(--line);border-radius:9px;background:#fff;cursor:pointer;display:grid;align-content:center;justify-items:center;gap:4px;padding:0}
+#menu span{display:block;width:19px;height:2px;background:var(--ink);border-radius:2px}
+#menu:hover{border-color:var(--ink);background:#f7f9fc}
 .tabs{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--ink);border-radius:9px;overflow:hidden}
 .tabs button{border:0;background:none;padding:10px 8px;font:inherit;font-weight:600;color:var(--ink);cursor:pointer}
 .tabs button[aria-pressed=true]{background:var(--now);color:#fff}
 .what{color:var(--soft)}
+.what a,.lead a{color:var(--now);text-underline-offset:2px}
 label{display:flex;justify-content:space-between;font-weight:600;margin-bottom:4px}
 label output{font-variant-numeric:tabular-nums}
 input[type=range]{width:100%;accent-color:var(--now)}
-.rel{border-top:3px solid var(--now);padding-top:14px;min-height:232px}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.slot{display:flex;align-items:baseline;gap:9px;border:1.5px dashed var(--line);border-radius:9px;padding:9px 11px;background:#fff;font:inherit;font-size:14.5px;text-align:left;cursor:pointer;color:var(--soft);min-width:0}
+.slot b{font:italic 700 19px/1 "STIX Two Math","Cambria Math",serif;color:var(--now);flex:none}
+.slot span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.slot:hover{border-color:var(--ink)}
+.slot[aria-pressed=true]{border-style:solid;border-color:var(--now);box-shadow:inset 0 0 0 1px var(--now)}
+.slot.full{border-style:solid;color:var(--ink);font-family:"STIX Two Math","Cambria Math",serif}
+.rel{border-top:3px solid var(--now);padding-top:14px;min-height:214px}
 .rel h2{font-size:16px;margin:0 0 8px}
 dl{margin:0;display:grid;grid-template-columns:24px 1fr;gap:6px 6px}
 dt{font-weight:700;color:var(--now)}dd{margin:0}
@@ -53,33 +65,113 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor
 @media(hover:none){.zoom button::after{display:none}}
 .readout{position:absolute;left:14px;bottom:14px;display:none;background:rgba(255,255,255,.93);border:1px solid var(--line);border-radius:7px;padding:5px 10px;font-size:13.5px;color:var(--soft);pointer-events:none}
 .readout b{color:var(--ink);font-weight:600;font-family:"STIX Two Math","Cambria Math",serif}
-@media(max-width:800px){body{grid-template-columns:1fr;grid-template-rows:52vh auto;height:auto}main{order:-1;height:52vh}aside{border-right:0;border-top:1px solid var(--line);padding:20px 18px}h1{font-size:28px}.rel{min-height:0}}
+.hint{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:rgba(255,255,255,.93);border:1px solid var(--line);border-radius:7px;padding:5px 11px;font-size:13.5px;color:var(--soft);pointer-events:none;max-width:calc(100% - 130px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hint b{color:var(--ink);font-weight:600}
+dialog{width:min(660px,92vw);border:1px solid var(--line);border-radius:14px;padding:0;color:var(--ink);background:var(--card);box-shadow:0 26px 64px rgba(21,32,59,.22)}
+dialog::backdrop{background:rgba(21,32,59,.4)}
+.sheet{padding:24px 28px 30px;overflow:auto;max-height:86vh}
+.sheet h2{font-size:26px;letter-spacing:-.01em;margin:0}
+.sheet h3{font-size:13px;text-transform:uppercase;letter-spacing:.09em;color:var(--soft);margin:24px 0 7px;font-weight:700}
+.sheet p{margin:0 0 9px;font-size:15.5px}
+.sheet p.tight{margin-bottom:4px}
+.sheet .m{white-space:normal}
+.sheet .mob{color:var(--mob);font-weight:700}
+.sheet .expc{color:var(--exp);font-weight:700}
+.sheetbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:4px}
+#shX{width:34px;height:34px;flex:none;border:1.5px solid var(--line);border-radius:8px;background:#fff;color:var(--soft);font:400 17px/1 inherit;cursor:pointer}
+#shX:hover{border-color:var(--ink);color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin:2px 0 4px}
+th,td{text-align:left;padding:7px 10px 7px 0;border-top:1px solid var(--line);vertical-align:top}
+thead th{border-top:0;padding-top:0}
+tbody th{color:var(--soft);font-weight:600;width:33%}
+kbd{font:600 12.5px/1 ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:3px 6px;background:#f7f9fc;white-space:nowrap}
+.sheet ul{margin:0 0 4px;padding-left:18px;font-size:15.5px}
+.sheet li{margin-bottom:4px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:800px){body{grid-template-columns:1fr;grid-template-rows:52vh auto;height:auto}main{order:-1;height:52vh}aside{border-right:0;border-top:1px solid var(--line);padding:20px 18px}h1{font-size:28px}.rel{min-height:0}.hint{display:none}}
 </style>
 </head>
 <body>
 <aside>
-  <h1>Two dusts</h1>
-  <p>The number <span class="m">ϱ ≈ 0.318 + 1.337i</span> satisfies <span class="m">e<sup>ϱ</sup> = ϱ</span>. It lies in two clouds of points. Each cloud comes arbitrarily close to every point of the plane. Pick two points: are they related?</p>
+  <div class="bar">
+    <h1>Two dusts</h1>
+    <button id="menu" aria-label="What am I looking at, and how to use this" aria-haspopup="dialog"><span></span><span></span><span></span></button>
+  </div>
+  <p class="lead">The number <span class="m">ϱ ≈ 0.318 + 1.337i</span> satisfies <span class="m">e<sup>ϱ</sup> = ϱ</span>. It lies in two clouds of points, and each cloud comes arbitrarily close to every point of the plane. Pick two points: are they related? <a href="#" id="more">What am I looking at?</a></p>
   <div class="tabs" role="group" aria-label="Choose a dust">
     <button id="tM" aria-pressed="true">Möbius dust</button><button id="tE" aria-pressed="false">Exponential dust</button>
   </div>
   <p class="what" id="what"></p>
   <div><label for="lev"><span id="levName"></span><output id="levOut"></output></label><input type="range" id="lev" min="1" max="10" step="1"></div>
-  <div class="row"><button class="main" id="rand">Pick two for me</button><button id="clear">Clear</button></div>
+  <div class="slots">
+    <button class="slot" id="sx" aria-pressed="true"><b>x</b><span>click the plane</span></button>
+    <button class="slot" id="sy" aria-pressed="false"><b>y</b><span>click the plane</span></button>
+  </div>
+  <div class="row"><button class="main" id="rand">Pick two for me</button><button id="clear">Clear</button><button id="share">Copy link to this view</button></div>
   <section class="rel" aria-live="polite"><h2 id="relTitle">Pick two points</h2><div id="rel"></div></section>
   <footer id="foot"></footer>
 </aside>
 <main id="stage">
-  <canvas id="c" tabindex="0" aria-label="Map of the complex plane with the points of the chosen dust. Arrow keys move, plus and minus zoom."></canvas>
+  <canvas id="c" tabindex="0" aria-label="Map of the complex plane with the points of the chosen dust. Arrow keys move, plus and minus zoom, Enter places the point nearest the centre."></canvas>
+  <div class="hint" id="hint"></div>
   <div class="tip" id="tip"></div>
   <div class="readout" id="read"></div>
   <div class="zoom"><button id="zi" aria-label="Zoom in" data-tip="Zoom in">+</button><button id="zo" aria-label="Zoom out" data-tip="Zoom out">−</button><button id="zr" aria-label="Reset the view" data-tip="Back to the first view" style="font-size:16px">⌂</button><button id="zc" aria-label="Fit the unit circle and the fixed point" data-tip="Fit |z| = 1 and ϱ" style="font-size:17px;color:var(--circle);border-color:var(--circle)">◎</button></div>
 </main>
+
+<dialog id="sheet" aria-labelledby="shTitle">
+<div class="sheet">
+  <div class="sheetbar"><h2 id="shTitle">Two dusts</h2><button id="shX" aria-label="Close">✕</button></div>
+  <p class="what">Around the fixed point of the complex exponential.</p>
+
+  <h3>The number</h3>
+  <p><span class="m">ϱ = 0.3181315052047641 + 1.3372357014306894 i</span> is the only solution of <span class="m">e<sup>z</sup> = z</span> with <span class="m">0 &lt; Im z &lt; π</span>. In closed form <span class="m">ϱ = −W<sub>−1</sub>(−1)</span>, a value of the Lambert W function; the other solutions are <span class="m">−W<sub>k</sub>(−1)</span>, one for each integer k. Taking real and imaginary parts of the equation gives <span class="m">Re ϱ = log|ϱ|</span> and <span class="m">Im ϱ = arg ϱ</span>. Since <span class="m">|exp′(ϱ)| = |ϱ| = 1.3745…&gt; 1</span>, the fixed point repels, which is why a cloud of other points piles up against it.</p>
+
+  <h3>The two clouds</h3>
+  <p class="tight"><span class="mob">Möbius dust.</span> Apply every integer Möbius map to ϱ: the points <span class="m">(aϱ + b) / (cϱ + d)</span> with <span class="m">ad ≠ bc</span>. Each one is a fraction in ϱ alone, so the whole cloud sits in the single field <span class="m">ℚ(ϱ)</span>. Pick any two and an equation with whole-number coefficients links them; the panel prints it. Nothing here is conjectural.</p>
+  <p><span class="expc">Exponential dust.</span> Take the points that return to themselves under repeated exp: <span class="m">z ↦ e<sup>z</sup> ↦ … ↦ z</span>. Each is pinned down by which branch of the logarithm undoes each step, and those branch numbers are the strips drawn in the background. Here the panel prints no equation, and under Schanuel's conjecture there is none to print.</p>
+  <table>
+    <thead><tr><th></th><th class="mob">Möbius</th><th class="expc">Exponential</th></tr></thead>
+    <tbody>
+      <tr><th>built from</th><td>integer Möbius maps of ϱ</td><td>cycles of exp, read backwards</td></tr>
+      <tr><th>a typical point</th><td><span class="m">(aϱ + b)/(cϱ + d)</span></td><td>a cycle of length p</td></tr>
+      <tr><th>transcendence degree</th><td>1, however many points you take</td><td>one more for each point, under Schanuel</td></tr>
+      <tr><th>two points satisfy</th><td>an explicit integer equation</td><td>no polynomial equation, under Schanuel</td></tr>
+      <tr><th>status</th><td>proved</td><td>conditional</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Are the two related?</h3>
+  <p>No map here takes one cloud to the other, and none is claimed. They are built by unrelated machinery: a group of degree-one algebraic maps on one side, a transcendental entire function on the other. What they share is the picture — both are dust, both accumulate everywhere, both contain ϱ — and arithmetically they are opposites, one cloud carrying a single transcendental number and the other needing a fresh one for every point.</p>
+  <p>They do meet at ϱ, and under Schanuel's conjecture they meet nowhere else except possibly at rational multiples of it. A common point <span class="m">z = (aϱ + b)/(cϱ + d)</span> is a fraction in ϱ, so the two are algebraically dependent; the equivalence below then forces a rational linear relation between z, ϱ and 2πi, and since ϱ and π are algebraically independent under the same conjecture, that collapses to <span class="m">z = qϱ</span> with q rational. Whether any <span class="m">q ≠ 1</span> gives a periodic point of exp is not something this project settles.</p>
+
+  <h3>What is proved, and where</h3>
+  <ul>
+    <li>For <span class="m">f(w) = λw + Q(e<sup>w</sup>)</span> with λ and the coefficients of Q algebraic and deg Q ≥ 1: under Schanuel's conjecture the periodic points of f are algebraically independent together with π <em>if and only if</em> they are ℚ-linearly independent together with 2πi. Hence <span class="m">trdeg<sub>ℚ</sub> ℚ(π, z<sub>1</sub>, …, z<sub>n</sub>) = dim<sub>ℚ</sub> span<sub>ℚ</sub>(2πi, z<sub>1</sub>, …, z<sub>n</sub>)</span>. In Lean, with Schanuel as an explicit hypothesis, never an axiom.</li>
+    <li>That Schanuel implies the algebraic independence of these points, and Federico Pellarin's open problem on their ℚ-linear independence, are recorded in Waldschmidt's slides <em>Variations on Schanuel's conjecture</em>, 3 January 2025, slide 10.</li>
+    <li>The hairs the exponential dust lies on are the Cantor bouquet of Devaney and Krych (1984); density of the repelling periodic points is Misiurewicz (1981).</li>
+    <li>Claude agents wrote the proofs, the code and this page. Nothing here is refereed, and "no source named" does not mean a statement is new.</li>
+  </ul>
+  <p><a href="https://github.com/carlok/exp-dust">Proofs, code and a four-page note</a> · <a href="https://github.com/carlok/exp-dust/blob/main/paper/exp-dust.pdf">the note as a PDF</a> · <a href="https://github.com/carlok/exp-dust/blob/main/docs/periodic-points.md">the periodic points in detail</a></p>
+
+  <h3>Using the explorer</h3>
+  <table>
+    <tbody>
+      <tr><th>place a point</th><td>click or tap the plane; the nearest point of the dust is taken and goes into the slot marked x or y</td></tr>
+      <tr><th>re-place one</th><td>click its slot, then click the plane again</td></tr>
+      <tr><th>move and zoom</th><td>drag, wheel or pinch; <kbd>←</kbd> <kbd>↑</kbd> <kbd>→</kbd> <kbd>↓</kbd> and <kbd>+</kbd> <kbd>−</kbd></td></tr>
+      <tr><th>from the keyboard</th><td><kbd>Enter</kbd> places the point nearest the centre of the view, <kbd>x</kbd> and <kbd>y</kbd> choose the slot, <kbd>c</kbd> clears, <kbd>r</kbd> returns to the first view</td></tr>
+      <tr><th>share</th><td>“Copy link to this view” puts the dust, the level, the frame and both points in the address</td></tr>
+    </tbody>
+  </table>
+</div>
+</dialog>
+
 <script>
 "use strict";
 const $=id=>document.getElementById(id), PI=Math.PI, RE=0.3181315052047641, IM=1.3372357014306894;
 const cv=$("c"),g=cv.getContext("2d");
-let mode="M",level={M:6,E:8},view={x:1.2,y:0,s:90},home=null,picks=[],hover=-1,W=0,H=0,data={M:null,E:null},fit=false;
+let mode="M",level={M:6,E:8},view={x:1.2,y:0,s:90},home=null,sel=[null,null],arm=0,hover=-1,W=0,H=0,data={M:null,E:null},fit=false;
 const fitView=()=>{view={x:0,y:.2,s:Math.min((H/2-14)/1.52,(W/2-14)/1.12)}};
 const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a};
 
@@ -151,17 +243,22 @@ function paint(){
     if(view.s>26){const a=sx(0)-view.s*.72-46,b=sy(0)+view.s*.72+16;   /* lower left, clear of ϱ */g.font='600 13px "Avenir Next","Segoe UI",sans-serif';
       g.lineJoin="round";g.lineWidth=4;g.strokeStyle="#f2f5f9";g.strokeText("|z| = 1",a,b);
       g.fillStyle="#9a6a0d";g.fillText("|z| = 1",a,b)}}
-  if(hover>=0&&hover<X.length&&!picks.includes(hover)){
+  if(document.activeElement===cv){                         /* keyboard: what Enter would take */
+    const i=nearest(W/2,H/2,1e9);g.strokeStyle="#7b869c";g.lineWidth=1;g.globalAlpha=.75;
+    g.beginPath();g.moveTo(W/2-9,H/2);g.lineTo(W/2+9,H/2);g.moveTo(W/2,H/2-9);g.lineTo(W/2,H/2+9);g.stroke();g.globalAlpha=1;
+    if(i>=0&&!sel.includes(i)){g.strokeStyle=col;g.lineWidth=1.6;g.globalAlpha=.9;
+      g.beginPath();g.arc(sx(X[i]),sy(Y[i]),9,0,7);g.stroke();g.globalAlpha=1}}
+  if(hover>=0&&hover<X.length&&!sel.includes(hover)){
     g.strokeStyle=col;g.lineWidth=1.6;g.globalAlpha=.9;
     g.beginPath();g.arc(sx(X[hover]),sy(Y[hover]),7,0,7);g.stroke();g.globalAlpha=1}
-  if(mode==="E")for(const p of picks){const z=d.info[p].z;if(z.length<2)continue;
+  if(mode==="E")for(const p of sel){if(p===null)continue;const z=d.info[p].z;if(z.length<2)continue;
     g.strokeStyle=col;g.lineWidth=1.4;g.setLineDash([5,4]);g.beginPath();z.forEach(([a,b],k)=>k?g.lineTo(sx(a),sy(b)):g.moveTo(sx(a),sy(b)));g.closePath();g.stroke();g.setLineDash([])}
   ring(RE,IM,"ϱ","#15203b",5);
   if(view.s>50&&Math.abs(RE-view.x)<W/2/view.s&&Math.abs(IM-view.y)<H/2/view.s){
     const a=sx(RE)+11,b=sy(IM)+22;g.font='500 12.5px "Avenir Next","Segoe UI",sans-serif';
     g.lineJoin="round";g.lineWidth=4;g.strokeStyle="#f2f5f9";g.strokeText("fixed point of exp",a,b);
     g.fillStyle="#56617a";g.fillText("fixed point of exp",a,b)}
-  picks.forEach((p,k)=>ring(X[p],Y[p],"xy"[k],col,8));
+  sel.forEach((p,k)=>{if(p!==null)ring(X[p],Y[p],"xy"[k],col,8)});
 }
 function ring(x,y,t,c,r){const a=sx(x),b=sy(y);g.beginPath();g.arc(a,b,r,0,7);g.lineWidth=6;g.strokeStyle="#fff";g.stroke();g.lineWidth=2.6;g.strokeStyle=c;g.stroke();
   g.font='italic 700 22px "STIX Two Math","Cambria Math",serif';g.lineJoin="round";g.lineWidth=7;g.strokeStyle="#fff";g.strokeText(t,a+r+4,b+5);g.fillStyle=c;g.fillText(t,a+r+4,b+5)}
@@ -174,21 +271,29 @@ function describe(i){const d=cur(),f=d.info[i];
   const p=f.z.length,br=f.s.map((_,j)=>f.s[(f.k+j)%p]);return(p===1?"fixed point of exp":`back after ${p} steps of exp`)+`, strip${p>1?"s":""} ${br.map(v=>String(v).replace("-","−")).join(", ")}`}
 function relation(i,j){const[a,b,c,d]=cur().info[i],[a2,b2,c2,d2]=cur().info[j];
   let A=a2*d-b2*c,B=b2*a-a2*b,C=c2*d-d2*c,D=d2*a-c2*b,h=gcd(gcd(A,B),gcd(C,D))||1;if(C<0||(C===0&&D<0))h=-h;return[A/h,B/h,C/h,D/h]}
+function slots(){const d=cur(),M=mode==="M";
+  [["sx",0],["sy",1]].forEach(([id,k])=>{const b=$(id),p=sel[k],f=p!==null;
+    b.classList.toggle("full",f);b.setAttribute("aria-pressed",String(arm===k));
+    b.lastElementChild.textContent=f?(M?describe(p):cplx(d.x[p],d.y[p])):"click the plane";
+    b.title=f?"Click to re-place "+"xy"[k]:"Next click places "+"xy"[k]});
+  $("hint").innerHTML=sel[0]===null&&sel[1]===null?"Click anywhere: the nearest point of the dust becomes <b>"+"xy"[arm]+"</b>":"Next click "+(sel[arm]===null?"places":"replaces")+" <b>"+"xy"[arm]+"</b>"}
 function panel(){
   const d=cur(),el=$("rel");el.textContent="";
-  const M=mode==="M";$("relTitle").textContent=picks.length<2?(picks.length?"Now pick a second point":"Pick two points"):"How x and y are related";
-  if(picks.length){const dl=document.createElement("dl");picks.forEach((p,k)=>{const t=document.createElement("dt"),v=document.createElement("dd"),s=document.createElement("small"),m=document.createElement("span");
+  const M=mode==="M",n=sel.filter(v=>v!==null).length;
+  $("relTitle").textContent=n<2?(n?"Now pick a second point":"Pick two points"):"How x and y are related";
+  if(n){const dl=document.createElement("dl");sel.forEach((p,k)=>{if(p===null)return;
+    const t=document.createElement("dt"),v=document.createElement("dd"),s=document.createElement("small"),m=document.createElement("span");
     t.textContent="xy"[k];m.className="m";m.textContent=M?describe(p):cplx(d.x[p],d.y[p]);s.textContent=M?"≈ "+cplx(d.x[p],d.y[p]):describe(p);v.append(m,s);dl.append(t,v)});el.append(dl)}
   const eq=document.createElement("p"),why=document.createElement("p");eq.className="eq";why.className="why";
-  if(picks.length===2){
-    if(M){const[A,B,C,D]=relation(...picks),m=document.createElement("span");m.className="m";
+  if(n===2){
+    if(M){const[A,B,C,D]=relation(sel[0],sel[1]),m=document.createElement("span");m.className="m";
       let L="";if(C)L=(C===1?"":C)+"xy";if(D)L+=(L?(D<0?" − ":" + "):(D<0?"−":""))+(Math.abs(D)===1?"":Math.abs(D))+"y";
       m.textContent=`${L} = ${lin(A,"x",B)}`;eq.append(m);
       why.textContent="An equation with whole-number coefficients. Every pair in this dust has one, so the whole cloud carries a single transcendental number. Proved, with no conjecture."}
     else{eq.textContent="No polynomial equation";why.textContent="If Schanuel’s conjecture holds, no polynomial equation with rational coefficients links x and y. The same is true for any finite number of points of this dust, even with π added."}
     el.append(eq,why)}
-  else{why.textContent=picks.length?"Click again for the second point.":"Click anywhere on the plane: the nearest point of the dust is taken.";el.append(why)}
-}
+  else{why.textContent=n?"Click again for the second point, or press Enter to take the point nearest the centre.":"Click anywhere on the plane: the nearest point of the dust is taken.";el.append(why)}
+  slots()}
 function ui(){
   document.body.classList.toggle("exp",mode==="E");$("tM").setAttribute("aria-pressed",mode==="M");$("tE").setAttribute("aria-pressed",mode==="E");
   const n=cur().x.length.toLocaleString("en");
@@ -196,9 +301,10 @@ function ui(){
   const l=$("lev");l.max=mode==="M"?10:9;l.value=level[mode];$("levName").textContent=mode==="M"?"Coefficients up to":"Cycles up to length";$("levOut").textContent=`${level[mode]}  (${n} points)`;
   $("foot").innerHTML=(mode==="M"?"Density, transcendence and the equation are proved in Lean.":"Independence under Schanuel’s conjecture is proved in Lean. Density is a theorem of Misiurewicz (1981).")+' Both axes are at the same scale, so |z| = 1 is the gold circle. Only part of each dust is drawn. Made with Claude. <a href="https://github.com/carlok/exp-dust">Proofs and code</a>';
   panel();draw()}
-function setMode(m){mode=m;picks=[];hover=-1;$("tip").style.display="none";ui()}
+function setMode(m){mode=m;sel=[null,null];arm=0;hover=-1;$("tip").style.display="none";ui()}
 function nearest(px,py,max){const d=cur(),X=d.x,Y=d.y;let b=-1,bd=max*max;for(let i=0;i<X.length;i++){const u=sx(X[i])-px,v=sy(Y[i])-py,q=u*u+v*v;if(q<bd){bd=q;b=i}}return b}
-function pick(i){if(i<0)return;if(picks.length>=2)picks=[];if(picks[0]!==i)picks.push(i);panel();draw()}
+function pick(i){if(i<0||sel[1-arm]===i)return;sel[arm]=i;if(sel[1-arm]===null)arm=1-arm;panel();draw()}
+function aim(k){arm=k;sel[k]=null;panel();draw()}
 function zoom(f,px=W/2,py=H/2){fit=false;const x=view.x+(px-W/2)/view.s,y=view.y-(py-H/2)/view.s,s=Math.min(2e5,Math.max(6,view.s*f));view={s,x:x-(px-W/2)/s,y:y+(py-H/2)/s};draw()}
 const ptr=new Map();let moved=0,pinch=0;
 cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.offsetX,e.offsetY]);if(ptr.size===1){moved=0;hover=-1}pinch=0});
@@ -213,13 +319,41 @@ cv.addEventListener("pointermove",e=>{const o=ptr.get(e.pointerId);
 const up=e=>{cv.style.cursor="crosshair";if(ptr.delete(e.pointerId)&&e.type==="pointerup"&&!ptr.size&&moved<=8)pick(nearest(e.offsetX,e.offsetY,140));pinch=0};
 cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);cv.addEventListener("pointerleave",()=>{$("tip").style.display="none";$("read").style.display="none";if(hover>=0){hover=-1;draw()}});
 cv.addEventListener("wheel",e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.0016),e.offsetX,e.offsetY)},{passive:false});
-cv.addEventListener("keydown",e=>{const k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(k){fit=false;view.x+=k[0]*60/view.s;view.y+=k[1]*60/view.s;draw();e.preventDefault()}else if(e.key==="+"||e.key==="=")zoom(1.3);else if(e.key==="-")zoom(1/1.3)});
-$("tM").onclick=()=>setMode("M");$("tE").onclick=()=>setMode("E");$("clear").onclick=()=>{picks=[];panel();draw()};
-$("lev").oninput=e=>{level[mode]=+e.target.value;data[mode]=null;picks=[];ui()};
-$("rand").onclick=()=>{const d=cur(),v=[];for(let i=0;i<d.x.length;i++){const a=sx(d.x[i]),b=sy(d.y[i]);if(a>40&&a<W-60&&b>40&&b<H-40)v.push(i)}if(v.length<2)return;picks=[v[Math.random()*v.length|0]];let j;do j=v[Math.random()*v.length|0];while(j===picks[0]);picks.push(j);panel();draw()};
+cv.addEventListener("focus",draw);cv.addEventListener("blur",draw);
+cv.addEventListener("keydown",e=>{const k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];
+  if(k){fit=false;view.x+=k[0]*60/view.s;view.y+=k[1]*60/view.s;draw();e.preventDefault();return}
+  if(e.key==="+"||e.key==="=")zoom(1.3);
+  else if(e.key==="-")zoom(1/1.3);
+  else if(e.key==="Enter"||e.key===" "){pick(nearest(W/2,H/2,1e9));e.preventDefault()}
+  else if(e.key==="x"||e.key==="1")aim(0);
+  else if(e.key==="y"||e.key==="2")aim(1);
+  else if(e.key==="c"){sel=[null,null];arm=0;panel();draw()}
+  else if(e.key==="r"){fit=false;view={...home};draw()}});
+$("tM").onclick=()=>setMode("M");$("tE").onclick=()=>setMode("E");
+$("clear").onclick=()=>{sel=[null,null];arm=0;panel();draw()};
+$("sx").onclick=()=>aim(0);$("sy").onclick=()=>aim(1);
+$("lev").oninput=e=>{level[mode]=+e.target.value;data[mode]=null;sel=[null,null];arm=0;ui()};
+$("rand").onclick=()=>{const d=cur(),v=[];for(let i=0;i<d.x.length;i++){const a=sx(d.x[i]),b=sy(d.y[i]);if(a>40&&a<W-60&&b>40&&b<H-40)v.push(i)}if(v.length<2)return;let j,i=v[Math.random()*v.length|0];do j=v[Math.random()*v.length|0];while(j===i);sel=[i,j];arm=1;panel();draw()};
 $("zi").onclick=()=>zoom(1.5);$("zo").onclick=()=>zoom(1/1.5);$("zr").onclick=()=>{fit=false;view={...home};draw()};
 $("zc").onclick=()=>{fit=true;fitView();draw()};
-new ResizeObserver(()=>{const r=$("stage").getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;if(!home){home={x:1.2,y:0,s:Math.max(38,Math.min(W/7,H/9))};view={...home}}else if(fit)fitView();draw()}).observe($("stage"));
+const sheet=$("sheet"),open=e=>{if(e)e.preventDefault();sheet.showModal()};
+$("menu").onclick=open;$("more").onclick=open;$("shX").onclick=()=>sheet.close();
+sheet.addEventListener("click",e=>{if(e.target===sheet)sheet.close()});
+addEventListener("keydown",e=>{if(e.key==="?"&&!sheet.open&&e.target.tagName!=="INPUT"){open();e.preventDefault()}});
+function hash(){return"#"+[mode,level[mode],+view.x.toPrecision(10),+view.y.toPrecision(10),+view.s.toPrecision(8),sel[0]===null?"":sel[0],sel[1]===null?"":sel[1]].join(",")}
+$("share").onclick=e=>{const b=e.target;history.replaceState(null,"",hash());
+  const done=t=>{b.textContent=t;setTimeout(()=>{b.textContent="Copy link to this view"},1800)};
+  if(navigator.clipboard&&isSecureContext)navigator.clipboard.writeText(location.href).then(()=>done("Copied"),()=>done("In the address bar"));else done("In the address bar")};
+function fromHash(){const p=location.hash.slice(1).split(",");if(p.length<5)return false;
+  const m=p[0]==="E"?"E":"M",l=+p[1],x=+p[2],y=+p[3],s=+p[4];
+  if(!isFinite(l)||!isFinite(x)||!isFinite(y)||!isFinite(s)||s<=0)return false;
+  mode=m;level[m]=Math.max(1,Math.min(m==="M"?10:9,Math.round(l)));data[m]=null;view={x,y,s};
+  const n=cur().x.length,q=k=>{const v=p[5+k];return v===""||v===undefined||!isFinite(+v)?null:Math.min(n-1,Math.max(0,Math.round(+v)))};
+  sel=[q(0),q(1)];arm=sel[0]===null?0:(sel[1]===null?1:1);return true}
+const shared=fromHash();                                   /* a shared link carries dust, level, frame and both points */
+new ResizeObserver(()=>{const r=$("stage").getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;
+  if(!home){home={x:1.2,y:0,s:Math.max(38,Math.min(W/7,H/9))};if(!shared)view={...home}}
+  else if(fit)fitView();draw()}).observe($("stage"));
 ui();
 </script>
 </body>

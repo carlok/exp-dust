@@ -11,6 +11,14 @@ import ExpDust
 #print axioms ExpDust.Family.periodicPoints_pi_algebraicIndependent
 #print axioms ExpDust.Family.periodicPoint_unique_param
 #print axioms ExpDust.FixedPoints.fixedPoints_linearIndependent
+#print axioms ExpDust.Periodic.periodic_linearIndependent
+#print axioms ExpDust.Periodic.periodic_algebraicIndependent
+#print axioms ExpDust.Periodic.periodTwo_linearIndependent
+#print axioms ExpDust.Periodic.periodTwo_algebraicIndependent
+#print axioms ExpDust.Periodic.periodicPoints_linearIndepOn
+#print axioms ExpDust.Periodic.periodicPoints_pi_algebraicIndependent
+#print axioms ExpDust.Periodic.fmap_one_add
+#print axioms ExpDust.Periodic.fmap_neg_one_swap
 #print axioms ExpDust.FixedPoints.fixedPoints_algebraicIndependent
 #print axioms ExpDust.Linear.algebraicIndependent_of_linearIndependent
 #print axioms ExpDust.Linear.cycles_of_linearIndependent

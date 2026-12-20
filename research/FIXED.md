@@ -88,4 +88,5 @@ case `a_k < 0` multiplies by `s^{rD}` and compares degrees.
 
 ## Next
 
-- Period two: e^{z} and e^{f(z)} both enter, and step 1 no longer makes the exponentials independent.
+- Period two and beyond: done in [PERIODIC.md](PERIODIC.md), by a counting argument that also gives this
+  theorem again.

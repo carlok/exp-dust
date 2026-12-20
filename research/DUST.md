@@ -85,7 +85,8 @@ which is where the work moves. Two cases show that it is a real question: for `�
 linearly independent (that is the hard theorem in `ExpDust/Family.lean`), while for `w + (e^w − α)(e^w − α²)`
 they are not, by the counterexample above. Deciding linear independence from the coefficients of `λ` and `Q` is
 the next problem. For fixed points it is decided (2026-12-20, [FIXED.md](FIXED.md)): when `λ ≠ 1` there are no
-relations, and when `λ = 1` they are the multiplicative relations among the roots of `Q`.
+relations, and when `λ = 1` they are the multiplicative relations among the roots of `Q`. Without π and 2πi,
+the case `λ ≠ 1` is Marker 2006, Theorem 3.3.
 
 **Algebraic periodic points.** They do occur: `e^z − 1` fixes 0. For the family `κe^z + c` that is the only case,
 and the proof is one line: `e^α = (α − c)/κ` algebraic forces `α = 0` by Hermite–Lindemann, hence `c = −κ`. In

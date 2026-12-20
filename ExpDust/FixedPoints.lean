@@ -7,7 +7,9 @@ public import ExpDust.Linear
 Under Schanuel's conjecture, for algebraic `λ ≠ 1` and non-constant `Q` with algebraic coefficients, distinct
 non-zero fixed points are `ℚ`-linearly independent together with `2πi` (`fixedPoints_linearIndependent`), hence
 algebraically independent together with `π` (`fixedPoints_algebraicIndependent`). For `λ = 1` this fails: `z` and
-`z + 2πi` are both fixed. Proof and sources: `research/FIXED.md`.
+`z + 2πi` are both fixed. Without `π` and `2πi`, the case `λ ≠ 1` is Theorem 3.3 of D. Marker, "A remark on
+Zilber's pseudoexponentiation", J. Symbolic Logic 71 (2006), numbered as in the 2005 preprint, applied to
+`p = (1 − λ)X − Q(Y)`; the proof here is different. Proof and sources: `research/FIXED.md`.
 
 Written by Claude (Anthropic). -/
 

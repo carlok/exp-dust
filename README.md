@@ -21,7 +21,7 @@ mail, and is here with his permission.
   equation between them, or see that there is none. Source: [site/index.html](site/index.html), one file, no
   dependencies.
 - **[docs/periodic-points.md](docs/periodic-points.md)** — the same theorems in prose, with the proofs.
-- **[paper/exp-dust.pdf](paper/exp-dust.pdf)** — four pages, statements only, with the sources and the Lean
+- **[paper/exp-dust.pdf](paper/exp-dust.pdf)** — five pages, statements only, with the sources and the Lean
   names. LaTeX source and a Makefile next to it.
 - **[research/DUST.md](research/DUST.md)** — which maps give which dust. Open, with one guess already dead.
 
@@ -34,6 +34,7 @@ mail, and is here with his permission.
 | Those solutions, with π, are algebraically independent | [`Spectrum.solutions_pi_algebraicIndependent`](ExpDust/Spectrum.lean) | yes | ours |
 | All periodic points of all maps κ·exp, κ ≠ 0 algebraic, with π, are algebraically independent | [`Family.periodicPoints_pi_algebraicIndependent`](ExpDust/Family.lean) | yes | the fixed-point case is in Waldschmidt's slides; the rest ours |
 | For the maps w ↦ λw + Q(eʷ) with algebraic data, periodic points are algebraically independent with π exactly when they are ℚ-linearly independent with 2πi | [`Linear.cycles_algebraicIndependent_iff`](ExpDust/Linear.lean) | yes | ours |
+| For w ↦ λw + Q(eʷ) with algebraic data and λ ≠ 1, distinct non-zero fixed points are ℚ-linearly independent with 2πi, hence algebraically independent with π; for λ = 1 the relations are those of the roots of Q | [`FixedPoints.fixedPoints_algebraicIndependent`](ExpDust/FixedPoints.lean) | yes | without π, Marker 2006 (J. Symbolic Logic 71), Theorem 3.3 of the preprint; π, 2πi and λ = 1 ours |
 | All periodic points of all maps w ↦ κ·eʷ + c with κ ≠ 0 and c algebraic, whose orbit avoids 0, with π, are algebraically independent | [`Affine.periodicPoints_pi_algebraicIndependent`](ExpDust/Affine.lean) | yes | ours; generalises the line above |
 | The set of zᵐ·(conj z)ⁿ for a fixed point z of exp is free exactly when Im(z)/π is irrational | [`Bickford.lattice_free_iff`](ExpDust/Bickford.lean) | no | Theorem 8 of arXiv:2606.01668 |
 | That same condition is, under Schanuel, the algebraic independence of z, conj z and π | [`Bickford.algebraicIndependent_iff`](ExpDust/Bickford.lean) | yes | converts Open Question 2 of arXiv:2606.01668 |

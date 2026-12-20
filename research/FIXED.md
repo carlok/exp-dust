@@ -42,20 +42,27 @@ integers a_k and N ≥ 1. Put T = 2πi, t_k = e^{z_k/N}, ζ = e^{2πi a_0/N}.
 5. *Conclusion.* Either every a_k is zero, and z = 0, or exactly one is non-zero, a_k = N, and z = z_k. Both are
    excluded. ∎
 
-So for fixed points the dust question has a complete answer under SC: relations occur exactly when λ = 1, and
+So for fixed points the dust question has a complete answer under SC (without π it is Marker's Theorem 3.3, see below): relations occur exactly when λ = 1, and
 then they are the multiplicative relations among the roots of Q. For λ = 0 and Q = κX this is the fixed-point
 case of `Family.cycles_pi_algebraicIndependent`.
 
 ## Sources read, and what they say
 
-- Marker (2006), as reported by Mantova: under SC, p(z, e^z) = 0 with algebraic coefficients has infinitely many
-  algebraically independent solutions. That is existence; the theorem above is about all solutions of one shape.
-- Günaydin–Martin-Pizarro, arXiv:1003.4948: the same for complex coefficients.
+- **Marker, "A remark on Zilber's pseudoexponentiation"**, J. Symbolic Logic 71 (2006) 791–798, read in the
+  preprint of 24 February 2005 (Isaac Newton Institute NI05008; the published version was seen only through its
+  first page, so the numbering below is the preprint's). Theorem 3.3: under SC, if p ∈ Q̄[X, Y] is *primitive*
+  (irreducible, depends on both variables, p(mX, Y^m) irreducible for every m ≠ 0) and z_1, …, z_n are non-zero
+  zeros of p(z, e^z) with z_i ≠ ±z_j, then z_1, …, z_n are algebraically independent. In the general-case
+  section he notes that degree one in X forces primitivity. Our p = (1 − λ)X − Q(Y) has degree one in X when
+  λ ≠ 1, and z ≠ −w is automatic for it (Q(u) + Q(1/u) = 0 has no transcendental solution u when Q is not
+  constant). **So the theorem above without π is Marker's Theorem 3.3 for this p.** What is added here: 2πi and π
+  in the family; the case λ = 1, where p does not depend on X and Marker's hypothesis fails; a different proof
+  (one variable at a time, by degree and leading coefficient, where Marker uses curve components and the
+  discreteness of the zeros); and the Lean proof.
 - Mantova, arXiv:1402.0685, §2.1: under SC, the solutions in a finitely generated field span a finite-dimensional
   ℚ-space, and the problem becomes rational solutions of p(q·b, exp(q·b)) = 0. Our step 2 is that reduction.
-
-None of the three states the theorem above in the sources read. It is a short argument in their circle of ideas,
-so it is probably tier 2 at best, and Marker's 2006 paper itself has not been read.
+- Günaydin–Martin-Pizarro, arXiv:1003.4948: infinitely many algebraically independent solutions for complex
+  coefficients, extending Marker's Theorem 1.6.
 
 ## In Lean
 

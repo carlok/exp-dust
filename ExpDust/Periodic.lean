@@ -12,7 +12,8 @@ Take `λ` algebraic and `Q` non-constant with algebraic coefficients. Under Scha
 * `periodTwo_linearIndependent`, `periodTwo_algebraicIndependent`: the case of points of period one or two,
   for `λ ≠ ±1`.
 * `periodicPoints_linearIndepOn`, `periodicPoints_pi_algebraicIndependent`: if `λ` is not a root of unity
-  (`λ = 0` included), all non-zero periodic points at once.
+  (`λ = 0` included), all non-zero periodic points at once; `two_pi_I_not_mem_nonzeroPeriodicPoints` and
+  `pi_not_mem_nonzeroPeriodicPoints` say that `2πi` and `π` are not among them, so neither `insert` is idle.
 
 The hypothesis `λ^n ≠ 1` is needed for `λ = ±1`, with no conjecture: `fmap_one_add` (for `λ = 1`, `z` and
 `z + 2πi` are periodic together) and `fmap_neg_one_swap` (for `λ = −1`, a fixed point `z` gives the two-cycle
@@ -701,5 +702,47 @@ theorem periodicPoints_pi_algebraicIndependent (hS : SchanuelConjecture) (hlam :
   by_cases h : x = (Real.pi : ℂ)
   · exact Or.inl h
   · exact Or.inr (htU ⟨hx, h⟩)
+
+/-- `2πi` is not a periodic point, when `λ` is not a root of unity. -/
+theorem two_pi_I_not_mem_nonzeroPeriodicPoints (hS : SchanuelConjecture) (hlam : IsAlgebraic ℚ lam)
+    (hroot : ∀ n, 0 < n → lam ^ n ≠ 1) (hQ : ∀ n, IsAlgebraic ℚ (Q.coeff n)) (hQd : 0 < Q.natDegree) :
+    (2 * Real.pi * I : ℂ) ∉ nonzeroPeriodicPoints lam Q := by
+  classical
+  intro hmem
+  obtain ⟨U, hUf, htU, hUP, hUcl⟩ := closure_finite (lam := lam) (Q := Q) (Set.finite_singleton _)
+    (Set.singleton_subset_iff.mpr hmem)
+  have : Fintype U := hUf.fintype
+  have hli := periodic_linearIndependent hS hlam hQ hQd (fun x : U => (x : ℂ)) Subtype.val_injective
+    (fun x => (hUP x.2).1)
+    (fun x => by
+      obtain ⟨n, hn0, hn⟩ := (hUP x.2).2
+      exact ⟨n, hn, hroot n hn0⟩)
+    (fun x m => by
+      rcases hUcl x x.2 m with h | h
+      · exact Or.inl h
+      · exact Or.inr ⟨⟨_, h⟩, rfl⟩)
+  have h := hli.injective (a₁ := none) (a₂ := some ⟨_, htU rfl⟩) rfl
+  exact absurd h (by simp)
+
+/-- `π` is not a periodic point, when `λ` is not a root of unity. -/
+theorem pi_not_mem_nonzeroPeriodicPoints (hS : SchanuelConjecture) (hlam : IsAlgebraic ℚ lam)
+    (hroot : ∀ n, 0 < n → lam ^ n ≠ 1) (hQ : ∀ n, IsAlgebraic ℚ (Q.coeff n)) (hQd : 0 < Q.natDegree) :
+    (Real.pi : ℂ) ∉ nonzeroPeriodicPoints lam Q := by
+  classical
+  intro hmem
+  obtain ⟨U, hUf, htU, hUP, hUcl⟩ := closure_finite (lam := lam) (Q := Q) (Set.finite_singleton _)
+    (Set.singleton_subset_iff.mpr hmem)
+  have : Fintype U := hUf.fintype
+  have hai := periodic_algebraicIndependent hS hlam hQ hQd (fun x : U => (x : ℂ)) Subtype.val_injective
+    (fun x => (hUP x.2).1)
+    (fun x => by
+      obtain ⟨n, hn0, hn⟩ := (hUP x.2).2
+      exact ⟨n, hn, hroot n hn0⟩)
+    (fun x m => by
+      rcases hUcl x x.2 m with h | h
+      · exact Or.inl h
+      · exact Or.inr ⟨⟨_, h⟩, rfl⟩)
+  have h := hai.injective (a₁ := none) (a₂ := some ⟨_, htU rfl⟩) rfl
+  exact absurd h (by simp)
 
 end ExpDust.Periodic

@@ -17,6 +17,8 @@ import ExpDust
 #print axioms ExpDust.Periodic.periodTwo_algebraicIndependent
 #print axioms ExpDust.Periodic.periodicPoints_linearIndepOn
 #print axioms ExpDust.Periodic.periodicPoints_pi_algebraicIndependent
+#print axioms ExpDust.Periodic.two_pi_I_not_mem_nonzeroPeriodicPoints
+#print axioms ExpDust.Periodic.pi_not_mem_nonzeroPeriodicPoints
 #print axioms ExpDust.Periodic.fmap_one_add
 #print axioms ExpDust.Periodic.fmap_neg_one_swap
 #print axioms ExpDust.FixedPoints.fixedPoints_algebraicIndependent

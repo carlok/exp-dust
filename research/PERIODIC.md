@@ -1,6 +1,6 @@
 # Periodic points of w ↦ λw + Q(eʷ): which ones are tied together
 
-2026-12-20. Proved in Lean (`ExpDust/Periodic.lean`), unrefereed.
+2026-12-20. Proved in Lean (`ExpDust/Periodic.lean`). Two blind referees: correct, routine 2/5 (below).
 
 **Setting.** λ ∈ Q̄, Q ∈ Q̄[X] with D = deg Q ≥ 1, f(w) = λw + Q(eʷ), T = 2πi. As in [FIXED.md](FIXED.md),
 under SC the question is which ℚ-linear relations hold among periodic points and T.
@@ -20,10 +20,13 @@ In particular:
 ## The relations when λⁿ = 1
 
 - λ = 1: f(w + 2πi) = f(w) + 2πi, so z and z + 2πi lie on cycles of the same length, for every period.
+  There is a relation even without 2πi: z − 2(z + 2πi) + (z + 4πi) = 0.
 - λ = −1: f(w + 2πik) = f(w) − 2πik. If z is a fixed point, {z + 2πik, z − 2πik} is a 2-cycle for every
   k ≠ 0, and its two points differ by 4πik. Fixed points exist: 2z = Q(e^z) has infinitely many solutions
   (Marker, Corollary 2.4, since 2X − Q(Y) is irreducible and depends on both variables). More generally a
-  2-cycle {z, u} gives the 2-cycles {z + 2πik, u − 2πik}.
+  2-cycle {z, u} gives the 2-cycles {z + 2πik, u − 2πik}. Four period-2 points give a relation without 2πi:
+  (z + 2πi) + (z − 2πi) − (z + 4πi) − (z − 4πi) = 0. One 2-cycle {z ± 2πik} alone has none, since z and
+  2πi are independent by the theorem at λ = −1, n = 1.
 - λ a root of unity of order m ≥ 3, cycles of length divisible by m: open here. The proof below fails, and
   no relation is visible: a translation by c would need e^{λc} to be a root of unity, and λc ∉ 2πiℚ.
 
@@ -59,6 +62,7 @@ Close S under f; it stays finite and every point still satisfies λⁿ ≠ 1 for
 - `periodTwo_linearIndependent`, `periodTwo_algebraicIndependent`: points of period 1 or 2, λ ≠ ±1;
 - `periodicPoints_linearIndepOn`, `periodicPoints_pi_algebraicIndependent`: all non-zero periodic points, λ not
   a root of unity;
+- `two_pi_I_not_mem_nonzeroPeriodicPoints`, `pi_not_mem_nonzeroPeriodicPoints`: neither is periodic;
 - `fmap_one_add`, `fmap_neg_one_swap`: the relations at λ = ±1, no conjecture.
 
 Step 6 is `expPoly_linearIndependent`: the identity is multiplied by a monomial t^{L·1} so that every exponent is
@@ -70,3 +74,21 @@ non-negative, and the coefficient of the shifted t^{Dα_{w*}} is read off in `Mv
 Searched 2026-12-20 for periodic points and cycles under SC: nothing found beyond what FIXED.md lists. The
 fixed-point case is Marker 2006, Theorem 3.3 without π. Theorem A of diaz-modulus-lean (exp, every period) and
 ExpDust/Family.lean (κeʷ + c) are the cases λ = 0, D = 1.
+
+For period two of eʷ, D'Aquino–Fornasiero–Terzo, Trans. AMS 370 (2018), arXiv:1602.02016, Theorem 4.1
+(existence of a generic solution of p(z, e^{e^z}) = 0, under SC) contains, in Case 1 of its proof, the step
+"w and eʷ ℚ-independent ⇒ trdeg(w, eʷ) = 2" for the equation e^{e^w} = w; it does not state the result for
+2-cycles, nor anything with π or 2πi. Their 2021 paper (Israel J. Math., arXiv:1909.10241) gives, under SC,
+existence of n-cycles with algebraically independent points when λⁿ ≠ 1 (the cycle variety has dominant
+projections); the theorem here is about every cycle. Both checked at the source.
+
+## Referees
+
+Two blind referees (2026-12-20) found the proof correct
+and all Lean statements faithful, and scored it 2/5: each step is a standard SC move, and the affine shape of f
+makes it easier than Marker's Theorem 3.3. Found in print: only the fixed points of eᶻ without π or 2πi
+(Pellarin, JTNB 29 (2017) p. 846; Waldschmidt, slides "On Schanuel's conjecture, elliptic and quasi-elliptic
+functions", 2025, slide 10). Not found in the sources they opened: the theorem for general periods and general
+λ, Q, and the forms with 2πi and π. Their notes are in: the λ = ±1 relations without 2πi, the maximum in step 6
+taken over the w with c_w ≠ 0, and the by-products 2πi ∉ S and π ∉ S (`two_pi_I_not_mem_nonzeroPeriodicPoints`,
+`pi_not_mem_nonzeroPeriodicPoints`).

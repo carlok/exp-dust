@@ -194,6 +194,34 @@ For $\lambda = 1$ the fixed points are the logarithms of the non-zero roots of $
 $z + 2\pi i$ are both fixed, and the relations are the multiplicative relations among those roots.
 The counterexample above is of this kind.
 
+The same holds for every period, as long as $\lambda^n \neq 1$.
+
+\begin{theorem}\label{t:per}
+Let $\lambda$ and $Q$ be as in Theorem~\ref{t:fix}, without the condition $\lambda \neq 1$, and
+$f(w) = \lambda w + Q(\e^{w})$. Under SC, let $S$ be a finite set of periodic points of $f$, closed
+under $f$, such that $\lambda^n \neq 1$ for the period $n$ of each point. Then the non-zero points of
+$S$ are, together with $2\pi i$, linearly independent over $\Q$, and together with $\pi$
+algebraically independent over $\Q$. In particular this holds for all non-zero periodic points of
+$f$ if $\lambda$ is not a root of unity, and for those of period one or two if $\lambda \neq \pm 1$.
+\end{theorem}
+
+\begin{proof}[Sketch]
+Along a cycle, $(1-\lambda^n)w = \sum_{k<n} \lambda^{n-1-k} Q(\e^{f^k(w)})$, so each point is
+algebraic over the exponentials of its cycle. Take a basis $\{2\pi i\} \cup B$ of the $\Q$-span,
+with $B \subseteq S$; SC makes $2\pi i$ and the $t_b = \e^{b/N}$ algebraically independent, and then
+$\e^{w} = t^{\alpha_w}$ with no root of unity. The numbers $Q(\e^{w}) - Q(0) = f(w) - \lambda w - Q(0)$
+lie in the $\Qbar$-span of $1$ and $B$; they are linearly independent with $1$, because the monomial
+$t^{D\alpha_w}$ of largest $\ell^1$-norm occurs in only one of them. Counting dimensions gives
+$B = S \setminus \{0\}$. See \pointer{ExpDust/Periodic.lean}.
+\end{proof}
+
+The condition on $\lambda^n$ is needed at $\lambda = \pm 1$. For $\lambda = 1$, $z$ and $z + 2\pi i$ are
+periodic together, and $z - 2(z + 2\pi i) + (z + 4\pi i) = 0$. For $\lambda = -1$,
+$f(w + 2\pi i k) = f(w) - 2\pi i k$, so a fixed point $z$ gives the two-cycles
+$\{z + 2\pi i k, z - 2\pi i k\}$, and four of their points satisfy a relation without $2\pi i$. For roots
+of unity of order at least three, on cycles whose length they divide, we do not know. For period two of
+$\e^{z}$, the Schanuel step is in the proof of \cite[Theorem 4.1]{dft}.
+
 \subsection{The multiplier}
 
 \begin{theorem}\label{t:mult}
@@ -238,6 +266,7 @@ Theorem~\ref{t:strip} & \pointer{Spectrum.existsUnique\_strip} \\
 Theorem~\ref{t:fam} & \pointer{Family.periodicPoints\_pi\_algebraicIndependent} \\
 Theorem~\ref{t:dich} & \pointer{Linear.cycles\_algebraicIndependent\_iff} \\
 Theorem~\ref{t:fix} & \pointer{FixedPoints.fixedPoints\_algebraicIndependent} \\
+Theorem~\ref{t:per} & \pointer{Periodic.periodic\_algebraicIndependent} \\
 Theorem~\ref{t:mult} & \pointer{Multiplier.multiplier\_algebraicIndependent} \\
 Theorem~\ref{t:lin} & \pointer{ClosedForm.lin} \\
 Corollary~\ref{c:gap} & \pointer{ClosedForm.fixedPoint\_gap\_not\_mem} \\
@@ -266,6 +295,9 @@ Code.
   exponential}, arXiv:2606.01668 [math.CV], 2026.
 \bibitem{chow} T. Y. Chow, \emph{What is a closed-form number?}, Amer. Math. Monthly \textbf{106}
   (1999), 440--448; arXiv:math/9805045.
+\bibitem{dft} P. D'Aquino, A. Fornasiero, G. Terzo, \emph{Generic solutions of equations with iterated
+exponentials}, Trans. Amer. Math. Soc. 370 (2018), arXiv:1602.02016.
+
 \bibitem{dk} R. L. Devaney, M. Krych, \emph{Dynamics of $\exp(z)$}, Ergodic Theory Dynam. Systems
   \textbf{4} (1984), 35--52, \S4.
 \bibitem{lin} F.-C. Lin, \emph{Schanuel's conjecture implies Ritt's conjectures}, Chinese J. Math.

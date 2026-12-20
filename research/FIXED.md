@@ -9,8 +9,8 @@ which linear relations occur.
 
 ## λ = 1: the relations are those of the roots of Q
 
-The fixed points are the logarithms of the non-zero roots of Q. If z is a fixed point, so is z + 2πi, so relations
-always occur. A family of fixed points is ℚ-linearly independent with 2πi exactly when the corresponding roots
+The fixed points are the logarithms of the non-zero roots of Q; there are none when Q = cX^D. If z is a fixed
+point, so is z + 2πi, so relations always occur when there is one. A family of fixed points is ℚ-linearly independent with 2πi exactly when the corresponding roots
 e^{z_j} are multiplicatively independent: an integer relation Σ a_j z_j ∈ 2πiℤ is the same as ∏ e^{a_j z_j} = 1.
 This needs no conjecture, and it is not in Lean.
 The counterexample in DUST.md, `w + (eʷ − α)(eʷ − α²)`, is of this kind.
@@ -37,8 +37,9 @@ integers a_k and N ≥ 1. Put T = 2πi, t_k = e^{z_k/N}, ζ = e^{2πi a_0/N}.
    t_k is transcendental over F, it is an identity of Laurent polynomials in s.
    - If a_k < 0, the left side has the positive power s^{ND} with coefficient a_k q_D ≠ 0, and the right side has
      none. Impossible.
-   - If a_k > 0, the degrees are ND and a_k D, so a_k = N. The leading coefficients are then N q_D and
-     N q_D M^D, so M^D = 1. That is a monomial relation between independent numbers, so a_l = 0 for l ≠ k.
+   - If a_k > 0, both sides are polynomials in s, of degrees ND (top coefficient a_k q_D ≠ 0) and a_k D (top
+     coefficient N q_D M^{D} ≠ 0); the constant c changes neither, since ND, a_k D ≥ 1. So a_k = N. Comparing the top coefficients, N q_D = N q_D M^D,
+     so M^D = 1. That is a monomial relation between independent numbers, so a_l = 0 for l ≠ k.
 5. *Conclusion.* Either every a_k is zero, and z = 0, or exactly one is non-zero, a_k = N, and z = z_k. Both are
    excluded. ∎
 
@@ -59,10 +60,24 @@ case of `Family.cycles_pi_algebraicIndependent`.
   in the family; the case λ = 1, where p does not depend on X and Marker's hypothesis fails; a different proof
   (one variable at a time, by degree and leading coefficient, where Marker uses curve components and the
   discreteness of the zeros); and the Lean proof.
+- Krapp, *Schanuel's Conjecture and Exponential Fields*, Oxford dissertation (Mansfield College, supervisor
+  J. Pila, 19 March 2015; errata version of 30 June 2015, on his Konstanz page). Theorem 3.26 is Marker's
+  primitive case. After the proof of his Theorem 2.8 (p. 34) he applies it to p = X − q(Y): under SC,
+  z − q(e^z) has infinitely many algebraically independent zeros, and e^z infinitely many independent fixed
+  points. With the degree-one remark in that proof, this is our theorem without π, for q = Q/(1 − λ).
+- Pellarin, "On a variant of Schanuel conjecture for the Carlitz exponential", J. Théor. Nombres Bordeaux 29
+  (2017) 845–873, introduction (arXiv:1610.04048v2, p. 2): after Marker's Theorem 1.6 he notes that, under SC,
+  any finite set of distinct fixed points of the exponential is algebraically independent over ℚ. That is the case
+  λ = 0, Q = X, without π, stated without proof.
 - Mantova, arXiv:1402.0685, §2.1: under SC, the solutions in a finitely generated field span a finite-dimensional
   ℚ-space, and the problem becomes rational solutions of p(q·b, exp(q·b)) = 0. Our step 2 is that reduction.
 - Günaydin–Martin-Pizarro, arXiv:1003.4948: infinitely many algebraically independent solutions for complex
   coefficients, extending Marker's Theorem 1.6.
+
+Two blind referees (2026-12-20) found the proof correct, scored it 2/5 for routineness, and found the
+statements with 2πi and π in none of the sources they opened (Marker, Krapp, Pellarin, Mantova,
+Günaydin–Martin-Pizarro, D'Aquino–Fornasiero–Terzo, Kirby, Zilber, Shkop, Marques–Sondow, and others). The
+wording of step 4 and of the λ = 1 section follows their notes.
 
 ## In Lean
 

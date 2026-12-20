@@ -10,6 +10,8 @@ import ExpDust
 #print axioms ExpDust.Family.cycles_pi_algebraicIndependent
 #print axioms ExpDust.Family.periodicPoints_pi_algebraicIndependent
 #print axioms ExpDust.Family.periodicPoint_unique_param
+#print axioms ExpDust.FixedPoints.fixedPoints_linearIndependent
+#print axioms ExpDust.FixedPoints.fixedPoints_algebraicIndependent
 #print axioms ExpDust.Linear.algebraicIndependent_of_linearIndependent
 #print axioms ExpDust.Linear.cycles_of_linearIndependent
 #print axioms ExpDust.Linear.linearIndependent_of_algebraicIndependent

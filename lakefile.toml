@@ -9,7 +9,7 @@ relaxedAutoImplicit = false
 [[require]]
 name = "Diaz"
 git = "https://github.com/carlok/diaz-modulus-lean.git"
-rev = "c89b745"
+rev = "ac47318a7f4a4ad5ad06c085b76791a35cd0839e"
 
 [[lean_lib]]
 name = "ExpDust"

@@ -193,7 +193,7 @@ theorem cycles_pi_algebraicIndependent (hS : SchanuelConjecture) {ι : Type*} [F
     · simp
     · intro b _ hb
       rw [ite_eq_right, mul_zero]
-      intro h; exact hb (Finsupp.single_left_injective one_ne_zero h)
+      intro h; exact hb (Finsupp.single_left_injective one_ne_zero h.symm)
     · simp
   have hconstL : ∀ i, (L i).coeff 0 = 0 := fun i => by
     simp [L, MvPolynomial.coeff_C_mul, MvPolynomial.coeff_zero_X]
@@ -205,9 +205,9 @@ theorem cycles_pi_algebraicIndependent (hS : SchanuelConjecture) {ι : Type*} [F
   have hsingle : ∀ j : B, (Finsupp.single j 1 : B →₀ ℕ) ≠ 0 := fun j h => by
     simpa using Finsupp.single_eq_zero.mp h
   have hcoeffM : ∀ i j, (M i).coeff (Finsupp.single j 1) = algebraMap ℚ K (q (σ i) j) := fun i j => by
-    rw [hMdef, MvPolynomial.coeff_sub, hcoeffL, MvPolynomial.coeff_C_of_ne_zero (hsingle j), sub_zero]
+    rw [hMdef, AddMonoidAlgebra.coeff_sub_apply, hcoeffL, MvPolynomial.coeff_C_of_ne_zero (hsingle j), sub_zero]
   have hconstM : ∀ i, (M i).coeff 0 = -c' i := fun i => by
-    rw [hMdef, MvPolynomial.coeff_sub, hconstL, MvPolynomial.coeff_zero_C, zero_sub]
+    rw [hMdef, AddMonoidAlgebra.coeff_sub_apply, hconstL, MvPolynomial.coeff_zero_C, zero_sub]
   have hdegM : ∀ i, (M i).totalDegree ≤ 1 := fun i => by
     rw [hMdef]; exact (MvPolynomial.totalDegree_sub_C_le _ _).trans (hdegL (σ i))
   have hirr : ∀ i, Irreducible (M i) := fun i => by
@@ -240,7 +240,7 @@ theorem cycles_pi_algebraicIndependent (hS : SchanuelConjecture) {ι : Type*} [F
       rw [show (d : ℂ) = (d.num : ℂ) / (d.den : ℂ) by exact_mod_cast (Rat.num_div_den d).symm]
       field_simp
     have he : exp (z (σ l)) ^ d.den = exp (z (σ k)) ^ d.num := by
-      rw [← exp_nat_mul, ← exp_int_mul, hb]
+      rw [← exp_natCast_mul, ← exp_intCast_mul, hb]
     rw [hexp, hexp, mul_pow, mul_zpow] at he
     have he' : V (σ l) ^ d.den =
         algebraMap K ℂ (κ' (σ l) ^ d.den * (κ' (σ k))⁻¹ ^ d.num) * V (σ k) ^ d.num := by
@@ -283,7 +283,7 @@ theorem cycles_pi_algebraicIndependent (hS : SchanuelConjecture) {ι : Type*} [F
           (κ i ^ (2 * g (some i)))⁻¹ * V i ^ (2 * g (some i)) := by
         intro i
         rw [show 2 * ((g (some i) : ℂ) * z i) = ((2 * g (some i) : ℤ) : ℂ) * z i by push_cast; ring,
-          exp_int_mul, hexp, mul_zpow, inv_zpow]
+          exp_intCast_mul, hexp, mul_zpow, inv_zpow]
       rw [hp2, one_mul, Finset.prod_congr rfl fun i _ => hz2 i, Finset.prod_mul_distrib,
         Finset.prod_inv_distrib] at h1
       have hne : ∏ i, κ i ^ (2 * g (some i)) ≠ 0 :=

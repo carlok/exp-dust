@@ -214,7 +214,7 @@ private theorem key (hS : SchanuelConjecture) (hlam : IsAlgebraic ℚ lam) (hlam
   -- the exponentials `t k = exp (w k / N)`
   set t : κ → ℂ := fun k => exp (w k / N) with ht_def
   have htN : ∀ k, t k ^ N = exp (w k) := fun k => by
-    rw [ht_def, ← exp_nat_mul, mul_div_cancel₀ _ hN0]
+    rw [ht_def, ← exp_natCast_mul, mul_div_cancel₀ _ hN0]
   have hwt : ∀ k, w k = (1 - lam)⁻¹ * Q.eval (t k ^ N) := fun k => by
     rw [htN, ← hfw, inv_mul_cancel_left₀ hl1]
   set x : Option κ → ℂ := fun o => o.elim c (fun k => w k / N) with hx_def
@@ -258,9 +258,9 @@ private theorem key (hS : SchanuelConjecture) (hlam : IsAlgebraic ℚ lam) (hlam
       · field_simp
       · refine Finset.sum_congr rfl fun k _ => ?_
         field_simp
-    rw [this, exp_add, exp_int_mul, exp_sum]
+    rw [this, exp_add, exp_intCast_mul, exp_sum]
     congr 1
-    exact Finset.prod_congr rfl fun k _ => exp_int_mul _ _
+    exact Finset.prod_congr rfl fun k _ => exp_intCast_mul _ _
   have hid : (1 - lam) * a none * c + ∑ k, (a (some k) : ℂ) * Q.eval (t k ^ N) =
       N * Q.eval (ζ * ∏ k, t k ^ a (some k)) := by
     rw [← hez, ← hfz]
@@ -276,7 +276,7 @@ private theorem key (hS : SchanuelConjecture) (hlam : IsAlgebraic ℚ lam) (hlam
     (algebraMap ℚ _).injective
   have hζalg : IsAlgebraic ℚ ζ := by
     refine alg_zpow (IsAlgebraic.of_pow hN ?_) _
-    rw [← exp_nat_mul, mul_div_cancel₀ _ hN0, hc_def, exp_two_pi_mul_I]; exact isAlgebraic_one
+    rw [← exp_natCast_mul, mul_div_cancel₀ _ hN0, hc_def, exp_two_pi_mul_I]; exact isAlgebraic_one
   have hprod : IsAlgebraic (Algebra.adjoin ℚ (range t)) (∏ k, t k ^ a (some k)) := by
     refine Finset.prod_induction _ (IsAlgebraic _) (fun _ _ ha hb => ha.mul hb) isAlgebraic_one
       fun k _ => alg_zpow (hA k) _

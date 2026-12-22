@@ -248,19 +248,19 @@ private theorem expPoly_linearIndependent {κ ι : Type*} [Fintype κ] [Fintype 
     have hcoef : Pol.coeff (e i₁ D) = g (some i₁) * c D := by
       have hadd : ∀ (p q : MvPolynomial κ K) m, (p + q).coeff m = p.coeff m + q.coeff m := fun p q m => by simp
       simp only [Pol, hadd, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial]
-      rw [ite_eq_right (fun h => he0 i₁ D le_rfl h.symm), zero_add, Finset.sum_eq_single i₁]
+      rw [ite_eq_right (fun h => he0 i₁ D le_rfl h), zero_add, Finset.sum_eq_single i₁]
       · rw [Finset.sum_eq_single D]
         · rw [ite_eq_left rfl]
         · intro j hj hjD
           refine ite_eq_right fun h => ?_
-          exact hjD (claim i₁ j (Nat.lt_succ_iff.mp (Finset.mem_range.mp hj)) hg₁ h).2
+          exact hjD (claim i₁ j (Nat.lt_succ_iff.mp (Finset.mem_range.mp hj)) hg₁ h.symm).2
         · intro h; exact absurd (Finset.mem_range.mpr (Nat.lt_succ_self D)) h
       · intro i _ hi
         refine Finset.sum_eq_zero fun j hj => ?_
         by_cases hgi : g (some i) = 0
         · simp [hgi]
         · refine ite_eq_right fun h => ?_
-          exact hi (claim i j (Nat.lt_succ_iff.mp (Finset.mem_range.mp hj)) hgi h).1
+          exact hi (claim i j (Nat.lt_succ_iff.mp (Finset.mem_range.mp hj)) hgi h.symm).1
       · intro h; exact absurd (Finset.mem_univ i₁) h
     have hz : g (some i₁) * c D = 0 := by rw [← hcoef, hPol]; rfl
     exact mul_ne_zero hg₁ hc hz
@@ -315,12 +315,12 @@ private theorem core (hS : SchanuelConjecture) (hlam : IsAlgebraic ℚ lam)
       · field_simp
       · refine Finset.sum_congr rfl fun k _ => ?_
         field_simp
-    rw [h, exp_add, exp_int_mul, exp_sum]
+    rw [h, exp_add, exp_intCast_mul, exp_sum]
     congr 1
-    exact Finset.prod_congr rfl fun k _ => exp_int_mul _ _
+    exact Finset.prod_congr rfl fun k _ => exp_intCast_mul _ _
   have hζalg : ∀ i, IsAlgebraic ℚ (ζ i) := fun i => by
     refine alg_zpow (IsAlgebraic.of_pow hN ?_) _
-    rw [← exp_nat_mul, mul_div_cancel₀ _ hN0, hc_def, exp_two_pi_mul_I]; exact isAlgebraic_one
+    rw [← exp_natCast_mul, mul_div_cancel₀ _ hN0, hc_def, exp_two_pi_mul_I]; exact isAlgebraic_one
   have hexpS : ∀ s : Set ℂ, (∀ k, t k ∈ s) → ∀ i, IsAlgebraic (Algebra.adjoin ℚ s) (exp (z i)) := by
     intro s hs i
     rw [hez i]

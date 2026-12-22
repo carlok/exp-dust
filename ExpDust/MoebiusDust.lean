@@ -110,7 +110,7 @@ theorem fixedPoint_transcendental {z : ℂ} (hz : exp z = z) : Transcendental �
   intro h
   have h0 : z ≠ 0 := by rw [← hz]; exact exp_ne_zero z
   have hZ : IsAlgebraic ℤ z := (IsFractionRing.isAlgebraic_iff ℤ ℚ ℂ).mpr h
-  have := transcendental_exp h0 hZ
+  have := _root_.transcendental_exp h0 hZ
   rw [hz] at this
   exact this hZ
 

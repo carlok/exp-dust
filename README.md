@@ -61,7 +61,7 @@ The density of the periodic points of exp is Misiurewicz's theorem (1981). We ci
 
 ## Build
 
-Lean and Mathlib v4.36.0.
+Lean and Mathlib v4.37.1.
 
 ```
 lake exe cache get

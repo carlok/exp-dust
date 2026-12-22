@@ -113,7 +113,7 @@ theorem multiplier_algebraicIndependent (hS : SchanuelConjecture) {l : ℝ} {z :
         rw [show (2 * z.im * I : ℂ) = z - (starRingEnd ℂ) z by rw [sub_conj]; push_cast; ring,
           exp_sub, h, h', mul_div_mul_left _ _ hl0]
       have hu1 : u ^ (2 * g 0) = 1 := by
-        rw [hu, ← exp_int_mul]
+        rw [hu, ← exp_intCast_mul]
         have : ((2 * g 0 : ℤ) : ℂ) * (2 * z.im * I) = ((-g 2 : ℤ) : ℂ) * (2 * Real.pi * I) := by
           have hyC : (2 * (g 0 : ℂ) * z.im) = -(g 2 * Real.pi) := by exact_mod_cast congrArg (Complex.ofReal) hy
           push_cast

@@ -59,7 +59,7 @@ theorem lattice_eq_one_iff (hz : exp z = z) (m n : ℤ) :
       ∃ k : ℤ, (m : ℂ) * z + (n : ℂ) * (starRingEnd ℂ) z = (k : ℂ) * (2 * Real.pi * I) := by
   have hprod : z ^ m * (starRingEnd ℂ) z ^ n
       = exp ((m : ℂ) * z + (n : ℂ) * (starRingEnd ℂ) z) := by
-    rw [Complex.exp_add, Complex.exp_int_mul, Complex.exp_int_mul, hz, exp_conj_fixedPoint hz]
+    rw [Complex.exp_add, Complex.exp_intCast_mul, Complex.exp_intCast_mul, hz, exp_conj_fixedPoint hz]
   rw [hprod]
   exact Complex.exp_eq_one_iff
 

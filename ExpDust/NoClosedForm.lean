@@ -91,7 +91,7 @@ private theorem acl_span {s r : Set ℂ} (h : r ⊆ Acl s) {v : ℂ} (hv : v ∈
 /-- `exp (q x)` is algebraic over `exp x`, `q` rational. -/
 private theorem acl_exp_rat {s : Set ℂ} {x : ℂ} (hx : exp x ∈ Acl s) (q : ℚ) : exp (q * x) ∈ Acl s := by
   have h : exp (q * x) ^ q.den = exp x ^ q.num := by
-    rw [← exp_nat_mul, ← exp_int_mul, ← mul_assoc]
+    rw [← exp_natCast_mul, ← exp_intCast_mul, ← mul_assoc]
     congr 2
     exact_mod_cast Rat.den_mul_eq_num q
   refine IsAlgebraic.of_pow (n := q.den) q.den_pos ?_
@@ -283,7 +283,7 @@ private theorem reachField_isExpLogClosed : IsExpLogClosed reachField where
             simp [this]), Polynomial.notMem_support_iff.mp hi]; rfl
       refine ⟨q, ?_, ?_⟩
       · obtain ⟨i, hi⟩ : ∃ i, p.coeff i ≠ 0 := by
-          by_contra! h; exact hp (Polynomial.ext fun i => by simpa using h i)
+          by_contra! h; exact hp (AddMonoidAlgebra.ext (Finsupp.ext fun i => by simpa using h i))
         intro h0
         apply hi
         apply Subtype.ext
@@ -387,7 +387,7 @@ private theorem fixedPoint_sq {z : ℂ} (hz : exp z = z) :
   have h : ‖z‖ = Real.exp z.re := by conv_lhs => rw [← hz, norm_exp]
   have h2 : z.re ^ 2 + z.im ^ 2 = Real.exp (2 * z.re) := by
     have h3 := Complex.sq_norm z
-    rw [normSq_apply, h, ← Real.exp_nat_mul] at h3
+    rw [normSq_apply, h, ← Real.exp_natCast_mul] at h3
     push_cast at h3
     rw [h3]; ring
   exact_mod_cast congrArg Complex.ofReal h2

@@ -187,7 +187,7 @@ theorem cycles_pi_algebraicIndependent (hS : SchanuelConjecture) {ι : Type*} [F
     · simp
     · intro b _ hb
       rw [ite_eq_right, mul_zero]
-      intro h; exact hb (Finsupp.single_left_injective one_ne_zero h)
+      intro h; exact hb (Finsupp.single_left_injective one_ne_zero h.symm)
     · simp
   -- two points proportional over `K` are equal
   have hone : ∀ (l k : ι) (a : K), z l = algebraMap K ℂ a * z k → a = 1 := by
@@ -208,7 +208,7 @@ theorem cycles_pi_algebraicIndependent (hS : SchanuelConjecture) {ι : Type*} [F
       rw [show (d : ℂ) = (d.num : ℂ) / (d.den : ℂ) by exact_mod_cast (Rat.num_div_den d).symm]
       field_simp
     have he : exp (z l) ^ d.den = exp (z k) ^ d.num := by
-      rw [← exp_nat_mul, ← exp_int_mul, hb]
+      rw [← exp_natCast_mul, ← exp_intCast_mul, hb]
     rw [hexp, hexp, mul_pow, mul_zpow] at he
     have he' : z (σ l) ^ d.den =
         algebraMap K ℂ (κ' l ^ d.den * (κ' k)⁻¹ ^ d.num) * z (σ k) ^ d.num := by
@@ -246,7 +246,7 @@ theorem cycles_pi_algebraicIndependent (hS : SchanuelConjecture) {ι : Type*} [F
           (κ i ^ (2 * g (some i)))⁻¹ * z (σ i) ^ (2 * g (some i)) := by
         intro i
         rw [show 2 * ((g (some i) : ℂ) * z i) = ((2 * g (some i) : ℤ) : ℂ) * z i by push_cast; ring,
-          exp_int_mul, hexp, mul_zpow, inv_zpow]
+          exp_intCast_mul, hexp, mul_zpow, inv_zpow]
       rw [hc2, one_mul, Finset.prod_congr rfl fun i _ => hz2 i, Finset.prod_mul_distrib,
         Finset.prod_inv_distrib] at h1
       have hne : ∏ i, κ i ^ (2 * g (some i)) ≠ 0 :=

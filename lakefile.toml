@@ -4,6 +4,7 @@ defaultTargets = ["ExpDust"]
 
 [leanOptions]
 pp.unicode.fun = true
+autoImplicit = false
 relaxedAutoImplicit = false
 
 [[require]]
